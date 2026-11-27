@@ -1,0 +1,39 @@
+# Integration and Data Quality Documentation
+
+This document records how each dataset was assessed and cleaned, how the datasets were integrated, and why each decision was made. The steps are implemented in `scripts/02_clean_data.py` and `scripts/03_integrate_data.py`, and explained step by step in `notebooks/Integration_and_Analysis.ipynb`.
+
+## 1. Data quality assessment
+
+Each dataset was checked for structure, missing values, duplicate keys, data types, and coverage of the 2015–2024 window.
+
+| Dataset | Raw structure | Quality findings | Action and rationale |
+|---|---|---|---|
+| Zillow ZHVI | One row per state, one column per month, back to 2000, plus ID columns | Extra columns and years outside 2015–2024 | Keep only `RegionName` and the 2015–2024 month columns, reshape to one row per state-month, and average to one row per state-year, so it matches the unit of analysis. DC is removed so the analysis covers the 50 states. Result: 500 rows (50 × 10), no missing values or duplicates. |
+| Census ACS B19013 | 468 rows: 52 areas (50 states, DC, Puerto Rico) × 9 years | Income values stored as text; 2020 absent (standard 2020 ACS 1-year estimates were not released) | Convert income to numeric and treat non-positive values as missing; strip whitespace from names; store FIPS as 2-character text so `06` is not read as `6`. 2020 is left missing instead of estimated. |
+| FRED state unemployment | 6,120 monthly rows: 51 areas × 120 months | No missing values or duplicates; highest value is Nevada, April 2020 (30.5%), a real COVID-19 spike | Keep the spike (it is real, not an error). Average months to annual values so it lines up with the annual datasets. 510 annual rows. |
+| FRED MORTGAGE30US | 521 weekly observations, 2015-01-08 to 2024-12-26 | No missing values or duplicate dates | Average weekly rates to one rate per year. The series is national, so it can only be joined on year. |
+| FRED CPIAUCNS | 120 monthly observations (10 complete years) | No missing values | Average to annual CPI and compute the factor that converts each year's dollars to 2024 dollars. The script stops if any year is incomplete. |
+
+## 2. Integration steps and rationale
+
+| Step | Operation | Rationale |
+|---|---|---|
+| 1 | Use the cleaned Zillow table (50 states × 10 years) as the base table | It is the main outcome variable and defines the sample of states and years. |
+| 2 | Join annual unemployment on state name + year (`validate="1:1"`) | Both sources provide one value per state and year. A one-to-one check makes the join fail if it would duplicate rows. |
+| 3 | Join median household income on state FIPS code + year (`validate="1:1"`) | FIPS codes are more reliable than names for matching Census data. Names were already standardized. |
+| 4 | Join annual mortgage rate and CPI factor on year (`validate="m:1"`) | These are national series. The same value applies to every state in a year. |
+| 5 | Compute `value_to_income` = home value ÷ median household income, and 2024-dollar versions of home value and income | The ratio answers research question 4. Inflation adjustment makes dollar values comparable across years, as listed in the project constraints. |
+| 6 | Run integrity checks (script stops if any fail) | 500 rows; 50 states and 10 years; no duplicate state-year rows; no missing home value, unemployment, or mortgage values; income missing only in 2020. |
+
+## 3. Decisions that affect the results
+
+- **DC and Puerto Rico are excluded.** Zillow is the base table. DC is removed in the Zillow cleaning step, and Puerto Rico is not in the Zillow state data. DC appears in the Census and unemployment data and is dropped by the join.
+- **2020 income is missing, not imputed.** Any estimate would be a guess, so the 2020 rows stay with income blank. Income-based results (research questions 2 and 4, and the real-dollar income measures) use 9 years; all other results use 10.
+- **Annual averages hide within-year movement.** We lose short-term changes in exchange for a common state-year unit across datasets.
+- **Annual mortgage rate is the mean of the weekly rates.** An average of the monthly averages differs by at most 0.017 percentage points, so the choice does not change any result.
+- **One national CPI is used for all states.** Regional price differences are not captured.
+- **Zillow values are estimates, not sale prices.**
+
+## 4. Remaining limitations
+
+Relationships are associations, not causal effects. Housing supply, population change, and construction costs are not in the data. National averages in the analysis are simple means across states, not population-weighted.

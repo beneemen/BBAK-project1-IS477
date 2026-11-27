@@ -1,0 +1,31 @@
+OVERVIEW (simple mean across states)
+       avg_home_value  avg_income  ...  mortgage_rate  avg_value_to_income
+year                              ...                                    
+2015       202225.11    56022.34  ...           3.85                 3.54
+2016       213529.41    57795.66  ...           3.65                 3.62
+2017       225047.14    59792.60  ...           3.99                 3.69
+2018       238264.17    61549.28  ...           4.54                 3.79
+2019       249306.35    64976.22  ...           3.94                 3.75
+2020       264703.98         NaN  ...           3.11                  NaN
+2021       304589.51    68826.88  ...           2.96                 4.33
+2022       345651.02    73913.88  ...           5.34                 4.57
+2023       351958.40    76976.48  ...           6.81                 4.47
+2024       365651.07    80902.92  ...           6.72                 4.41
+
+[10 rows x 5 columns]
+
+RQ1: median change 82% nominal, 38% real; real declines: ['Louisiana', 'North Dakota']
+Fastest growth: Idaho (144%), Florida (119%), Utah (116%), Georgia (116%), Arizona (114%)
+Slowest growth: North Dakota (18%), Louisiana (20%), Alaska (33%), Mississippi (46%), Maryland (52%)
+
+RQ2: n=450 pooled r=0.822 (p=1.8e-111); real-$ r=0.763; within-state r=0.943; slope=$7.68 per $1
+Correlation by year: {2015: 0.757, 2016: 0.75, 2017: 0.758, 2018: 0.765, 2019: 0.782, 2021: 0.754, 2022: 0.756, 2023: 0.786, 2024: 0.812}
+
+RQ3: pooled r=-0.070 (p=0.120); other approaches: {'pooled': -0.07, 'within_state_all_years': -0.256, 'within_state_excl_2020': -0.38, 'state_and_year_demeaned': 0.139}
+Correlation by year: {2015: -0.116, 2016: -0.206, 2017: -0.19, 2018: -0.127, 2019: -0.166, 2020: 0.421, 2021: 0.338, 2022: 0.116, 2023: 0.125, 2024: 0.122}
+
+RQ4: average ratio 3.54 -> 4.41; rose in 48 of 50 states
+Largest increases: Idaho (1.74), Montana (1.62), Washington (1.59), Maine (1.58), Rhode Island (1.54), Utah (1.53), New Hampshire (1.52), Florida (1.46)
+Smallest changes: Louisiana (-0.38), North Dakota (-0.30), Mississippi (0.00), Alaska (0.07), West Virginia (0.14)
+
+Mortgage rate vs mean home value (n=10): r=0.72

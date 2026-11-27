@@ -1,0 +1,7 @@
+pandas>=2.0
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+requests>=2.28      # only needed for the optional data collection step
+jupyter             # only needed to open/run the notebook
+nbconvert           # only needed to re-execute the notebook from the command line
