@@ -66,7 +66,7 @@ docs/                      project plan, status reports, integration and data qu
 | 30-Year Fixed Rate Mortgage Average (`MORTGAGE30US`, weekly) | [FRED](https://fred.stlouisfed.org/series/MORTGAGE30US) (Freddie Mac) | `data/raw/MORTGAGE30US.csv` | `mortgage_rate` (annual average, national) |
 | CPI-U, all items, not seasonally adjusted (`CPIAUCNS`, monthly) | [FRED](https://fred.stlouisfed.org/series/CPIAUCNS) (BLS) | `data/raw/CPIAUCNS.csv` | converts dollars to 2024 dollars |
 
-**Zillow raw file.** Zillow raw file. The original Zillow dataset is stored in the repository at data/raw/zillow_home_values_raw.csv. The raw file contains one row per geographic region and one column per month, along with geographic identifiers. Step 2 of the workflow uses this file to regenerate the cleaned Zillow dataset, supporting the reproducibility of our project.
+All five raw datasets are stored in the [data/raw](data/raw/) folder. These datasets serve as the original inputs for our data cleaning, integration, and analysis workflow.
 
 ## Integration and data quality
 See [`docs/integration_and_data_quality.md`](docs/integration_and_data_quality.md) for the data quality assessment of each dataset, the cleaning and integration steps, and the rationale for each decision. In brief:
