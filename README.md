@@ -60,13 +60,13 @@ docs/                      project plan, status reports, integration and data qu
 
 | Dataset | Source | Raw file | Used as |
 |---|---|---|---|
-| Zillow Home Value Index (ZHVI), monthly by state | [Zillow Research](https://www.zillow.com/research/data/) | `data/raw/zillow_home_values_raw.csv` (not stored) | `home_value` (annual average) |
+| Zillow Home Value Index (ZHVI), monthly by state | [Zillow Research](https://www.zillow.com/research/data/) | `data/raw/zillow_home_values_raw.csv` | `home_value` (annual average) |
 | ACS 1-year median household income, table B19013 | [U.S. Census Bureau](https://data.census.gov/) via the Census API | `data/raw/census_income_raw.csv` | `median_household_income` |
 | State unemployment rates (monthly, seasonally adjusted, series `<ST>UR`) | [FRED](https://fred.stlouisfed.org/) (BLS) | `data/raw/state_unemployment_monthly_2015_2024.csv` | `unemployment_rate` (annual average) |
 | 30-Year Fixed Rate Mortgage Average (`MORTGAGE30US`, weekly) | [FRED](https://fred.stlouisfed.org/series/MORTGAGE30US) (Freddie Mac) | `data/raw/MORTGAGE30US.csv` | `mortgage_rate` (annual average, national) |
 | CPI-U, all items, not seasonally adjusted (`CPIAUCNS`, monthly) | [FRED](https://fred.stlouisfed.org/series/CPIAUCNS) (BLS) | `data/raw/CPIAUCNS.csv` | converts dollars to 2024 dollars |
 
-**Zillow raw file.** The raw Zillow download is not stored in the repository. If it is present at `data/raw/zillow_home_values_raw.csv`, step 2 regenerates the cleaned Zillow file from it. If it is missing, step 2 uses the committed `data/cleaned/zillow_home_values_cleaned.csv` and prints a notice. The raw file has one row per state and one column per month (a `RegionName` column plus date columns).
+**Zillow raw file.** Zillow raw file. The original Zillow dataset is stored in the repository at data/raw/zillow_home_values_raw.csv. The raw file contains one row per geographic region and one column per month, along with geographic identifiers. Step 2 of the workflow uses this file to regenerate the cleaned Zillow dataset, supporting the reproducibility of our project.
 
 ## Integration and data quality
 See [`docs/integration_and_data_quality.md`](docs/integration_and_data_quality.md) for the data quality assessment of each dataset, the cleaning and integration steps, and the rationale for each decision. In brief:
