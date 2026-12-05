@@ -60,11 +60,11 @@ docs/                      project plan, status reports, integration and data qu
 
 | Dataset | Source | Raw file | Used as |
 |---|---|---|---|
-| Zillow Home Value Index (ZHVI), monthly by state | [Zillow Research](https://www.zillow.com/research/data/) | `data/raw/zillow_home_values_raw.csv` | `home_value` (annual average) |
-| ACS 1-year median household income, table B19013 | [U.S. Census Bureau](https://data.census.gov/) via the Census API | `data/raw/census_income_raw.csv` | `median_household_income` |
-| State unemployment rates (monthly, seasonally adjusted, series `<ST>UR`) | [FRED](https://fred.stlouisfed.org/) (BLS) | `data/raw/state_unemployment_monthly_2015_2024.csv` | `unemployment_rate` (annual average) |
-| 30-Year Fixed Rate Mortgage Average (`MORTGAGE30US`, weekly) | [FRED](https://fred.stlouisfed.org/series/MORTGAGE30US) (Freddie Mac) | `data/raw/MORTGAGE30US.csv` | `mortgage_rate` (annual average, national) |
-| CPI-U, all items, not seasonally adjusted (`CPIAUCNS`, monthly) | [FRED](https://fred.stlouisfed.org/series/CPIAUCNS) (BLS) | `data/raw/CPIAUCNS.csv` | converts dollars to 2024 dollars |
+| Zillow Home Value Index (ZHVI), monthly by state | [Zillow Research](https://www.zillow.com/research/data/) | [data/raw/zillow_home_values_raw.csv](data/raw/zillow_home_values_raw.csv) | `home_value` (annual average) |
+| ACS 1-year median household income, table B19013 | [U.S. Census Bureau](https://data.census.gov/) via the Census API | [data/raw/census_income_raw.csv](data/raw/census_income_raw.csv) | `median_household_income` |
+| State unemployment rates (monthly, seasonally adjusted, series `<ST>UR`) | [FRED](https://fred.stlouisfed.org/) (BLS) | [data/raw/state_unemployment_monthly_2015_2024.csv](data/raw/state_unemployment_monthly_2015_2024.csv) | `unemployment_rate` (annual average) |
+| 30-Year Fixed Rate Mortgage Average (`MORTGAGE30US`, weekly) | [FRED](https://fred.stlouisfed.org/series/MORTGAGE30US) (Freddie Mac) | [data/raw/MORTGAGE30US.csv](data/raw/MORTGAGE30US.csv) | `mortgage_rate` (annual average, national) |
+| CPI-U, all items, not seasonally adjusted (`CPIAUCNS`, monthly) | [FRED](https://fred.stlouisfed.org/series/CPIAUCNS) (BLS) | [data/raw/CPIAUCNS.csv](data/raw/CPIAUCNS.csv) | converts dollars to 2024 dollars |
 
 All five raw datasets are stored in the [data/raw](data/raw/) folder. These datasets serve as the original inputs for our data cleaning, integration, and analysis workflow.
 
