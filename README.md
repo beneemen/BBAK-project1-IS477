@@ -76,4 +76,276 @@ See [`docs/integration_and_data_quality.md`](docs/integration_and_data_quality.m
 - Every join is validated as one-to-one (state-year) or many-to-one (year), and the integration script fails if any integrity check does not pass.
 
 ## Final report
-Placeholder: the final written report will be added here.
+### Housing Prices and Economic Conditions in the United States
+#### Contributors 
+- Krissy Ho
+- Amanda Dorado
+- BJ Mensah
+- Ben Liang
+
+### Summary
+Housing affordability has become a big concern across the United States as home prices, household incomes, and mortgage rates have changed over the past decade. Buying a home is one of the biggest financial decisions people make, and it can become even more difficult when home prices rise faster than household incomes. Our group chose this topic because we wanted to better understand how housing values have changed over time and how different economic factors relate to these changes. 
+
+The goal of our project was to explore the relationship between housing values and economic conditions across all 50 U.S. states from 2015 to 2024. Throughout this project, we focused on the following four research questions:
+
+1. How have typical home values changed across U.S. states from 2015 to 2024?
+
+2. What relationship exists between median household income and typical home values across states and years?
+
+3. How are state unemployment rates associated with typical home values?
+
+4. Which states experienced the largest changes in the ratio of typical home value to median household income?
+
+To answer these questions, we collected five datasets from Zillow Research, the U.S. Census Bureau, and Federal Reserve Economic Data (FRED). These datasets included typical home values, median household income, state unemployment rates, national mortgage rates, and the Consumer Price Index (CPI). Each dataset provided different information that helped us better understand housing trends and economic conditions. We also used the CPI dataset to adjust monetary values for inflation so that we could make fairer comparisons across different years.
+
+Since our datasets came from different sources, they had differences in structure, reporting frequency, geographic coverage, and formatting. Before combining the datasets, we reviewed their accuracy, completeness, timeliness, and consistency to identify any data quality issues. We then cleaned the datasets by standardizing state identifiers, converting data types, removing unnecessary records, and calculating annual averages for monthly and weekly data. One challenge we encountered was the lack of standard ACS one-year household income estimates for 2020. We decided to leave these values missing rather than fill them with estimates that might not accurately represent household incomes.
+
+After cleaning the datasets, we combined them using state and year as common identifiers, or year alone for national data. Our [final integrated dataset](data/integrated/integrated_housing_economic_2015_2024.csv) contained 500 records, representing 50 states over 10 years. We also created an [automated workflow](run_all.py) that allows others to repeat the steps of our project and reproduce our results.
+
+Our [analysis results](outputs/analysis_summary.txt) showed that home values increased considerably between 2015 and 2024. The median percentage increase across states was approximately 82%, or 38% after adjusting for inflation. We found a strong positive correlation of 0.822 between median household income and typical home values, while unemployment rates had a much weaker relationship with home values. Additionally, the average home value-to-income ratio increased from 3.54 in 2015 to 4.41 in 2024, with increases occurring in 48 of the 50 states. These findings suggest that homes have become less affordable compared to household incomes.
+
+Overall, this project helped us better understand housing trends and why data curation is important when working with real-world data. Throughout the process, we learned how differences in data sources, formats, and availability can affect the accuracy and reliability of our results. Our findings show connections between home values and economic conditions, but this does not mean that one directly causes the other. We also learned the importance of cleaning, organizing, and documenting our data so that others can easily understand our work, reproduce our results, and build on our findings.
+
+### Data Profile
+Our project uses five datasets collected from Zillow Research, the U.S. Census Bureau, and Federal Reserve Economic Data (FRED). Each dataset provides information about a different aspect of housing values or economic conditions in the United States. Since our research focuses on changes across states from 2015 to 2024, we organized our data to represent annual observations for all 50 states. All datasets are stored as CSV files, which makes them easy to access, process, and integrate using Python. We organized our data into three separate folders for raw, cleaned, and integrated datasets to keep track of the different stages of our project.
+
+##### Zillow Home Value Index (ZHVI)
+The Zillow Home Value Index (ZHVI) dataset was collected from [Zillow Research](https://www.zillow.com/research/data/). This dataset provides estimated typical home values across different geographic regions in the United States. We selected the state-level dataset because our research focuses on comparing housing values across states rather than individual cities or properties.
+
+The original dataset contains 51 records and 325 columns, representing all 50 U.S. states and the District of Columbia. Of these columns, five contain geographic identifiers and 320 contain monthly home values ranging from March 2000 to October 2026. The geographic identifier columns include RegionID, SizeRank, RegionName, RegionType, and StateName. We focused on the RegionName column and the monthly home values between 2015 and 2024. Since our research focuses on the 50 U.S. states, we excluded the District of Columbia and observations outside of our selected time period.
+
+After cleaning and restructuring the dataset, we calculated annual average home values for each state. The cleaned dataset contains 500 records and three columns:
+
+- State: Name of the state.
+
+- Year: Year of the observation.
+
+- Avg_Home_Values: Average home value for the state during that year, measured in U.S. dollars.
+
+This dataset serves as the foundation of our integrated dataset because home value is the main variable in our research questions. It allows us to examine changes in housing values over time and compare them with household income and unemployment rates.
+
+One limitation is that Zillow provides estimated home values rather than actual sale prices. Because of this, these values give us a general idea of what homes are worth in each state.
+
+Dataset files:
+- [Original Zillow dataset](data/raw/zillow_home_values_raw.csv)
+- [Cleaned Zillow dataset](data/cleaned/zillow_home_values_cleaned.csv)
+
+#### Median Household Income (ACS)
+The median household income dataset was collected from the U.S. Census Bureau through the American Community Survey (ACS). Specifically, we used Table B19013, which provides estimates of median household income over the past 12 months. This dataset helps us understand the financial conditions of households across different states.
+
+The original dataset contains 468 records covering 52 geographic areas, including all 50 states, the District of Columbia, and Puerto Rico, across nine years. The standard ACS one-year estimates were not released for 2020, which explains why the dataset does not contain observations for all ten years of our study period.
+
+The cleaned dataset contains four columns:
+
+- state_name: Name of the state or geographic area.
+
+- median_household_income: Estimated median household income in U.S. dollars.
+
+- state_fips: Two-digit geographic identification code.
+
+- year: Year of the observation.
+
+Unlike the Zillow dataset, the household income data was already reported annually. This meant that we did not need to calculate annual averages before integration. The state FIPS codes and year were used to match income records with the other datasets.
+
+By comparing median household income with typical home values, we can see whether household incomes have kept up with rising home prices. We can also use this data to calculate the home value-to-income ratio for each state and year where income data is available.
+
+Since the ACS collects information through surveys, the reported income values are estimates rather than exact amounts for every household.
+
+Dataset files:
+- [Original household income dataset](data/raw/census_income_raw.csv)
+- [Cleaned household income dataset](data/cleaned/census_income_cleaned.csv)
+
+#### State Unemployment Rates
+The state unemployment dataset was collected from [Federal Reserve Economic Data (FRED)](https://fred.stlouisfed.org/), with the original data coming from the U.S. Bureau of Labor Statistics (BLS). This dataset includes monthly unemployment rates for each state, adjusted for seasonal changes. The unemployment rate measures the percentage of people in the labor force who are unemployed and actively looking for work.
+
+The original dataset contains 6,120 records covering all 50 states and the District of Columbia over 120 months from 2015 to 2024. Each row shows the unemployment rate for a specific state or district and month.
+
+After calculating annual averages, the cleaned dataset contains 510 records and five columns:
+
+- state_fips: Two-digit geographic identification code.
+
+- state_abbr: Two-letter state abbreviation.
+
+- state_name: Full name of the state.
+
+- year: Year of the observation.
+
+- unemployment_rate: Average annual unemployment rate, expressed as a percentage.
+
+This dataset helps us understand employment trends across states and see whether states with higher or lower unemployment rates typically have different home values. It also helps us look at how economic conditions changed during major events, such as the COVID-19 pandemic.
+
+One limitation of using annual averages is that they may not fully capture large changes in unemployment throughout the year. However, using annual averages makes it easier to compare unemployment rates with our other datasets.
+
+Dataset files:
+- [Original unemployment dataset](data/raw/state_unemployment_monthly_2015_2024.csv)
+- [Cleaned unemployment dataset](data/cleaned/state_unemployment_annual_2015_2024.csv)
+
+#### 30-Year Fixed Rate Mortgage Average
+The mortgage rate dataset was collected from [FRED](https://fred.stlouisfed.org/series/MORTGAGE30US), with the original data provided by Freddie Mac. The dataset contains weekly averages of 30-year fixed mortgage interest rates in the United States.
+
+The original dataset contains 521 weekly observations from January 2015 to December 2024. It contains two columns, observation_date and MORTGAGE30US, which represent the date of each observation and the corresponding mortgage interest rate.
+
+We created both monthly and annual versions of this dataset. The monthly dataset contains 120 records, while the annual dataset contains 10 records. The annual dataset was used for integration and contains three columns:
+
+- year: Year of the observation.
+
+- mortgage_rate: Average annual mortgage interest rate, expressed as a percentage.
+
+- n_weeks: Number of weekly observations used to calculate the annual average.
+
+Mortgage rates help us understand housing affordability because they affect how much it costs to borrow money to buy a home. Higher mortgage rates can lead to more expensive monthly payments, even if home values stay the same.
+
+Unlike our other datasets, mortgage rates are reported nationally rather than by state. Because of this, all states are assigned the same mortgage rate for each year, meaning our analysis does not account for differences in mortgage rates across states.
+
+Dataset files:
+- [Original mortgage rate dataset](data/raw/MORTGAGE30US.csv)
+- [Monthly mortgage rate dataset](data/cleaned/mortgage30us_monthly_2015_2024.csv)
+- [Annual mortgage rate dataset](data/cleaned/mortgage30us_annual_2015_2024.csv)
+
+#### Consumer Price Index (CPI)
+The Consumer Price Index dataset was collected from [FRED](https://fred.stlouisfed.org/series/CPIAUCNS), with the original data provided by the U.S. Bureau of Labor Statistics. We used the Consumer Price Index for All Urban Consumers (CPI-U), which measures changes in the prices of consumer goods and services over time.
+
+The original dataset contains 120 monthly observations from 2015 to 2024. It contains two columns, observation_date and CPIAUCNS, representing the observation date and corresponding CPI value.
+
+After calculating annual averages, the cleaned dataset contains 10 records and four columns:
+
+- year: Year of the observation.
+
+- cpi: Average annual Consumer Price Index.
+
+- n_months: Number of monthly observations used to calculate the annual average.
+
+- factor_to_base_year: Conversion factor used to adjust monetary values to 2024 dollars.
+
+We included this dataset to account for inflation when comparing home values and household incomes over time. Since the value of money changes over the years, adjusting for inflation helps us better understand how much home values have increased compared to the overall rise in prices.
+
+Like the mortgage rate dataset, the CPI dataset provides national data rather than state-level data. Because of this, we use the same inflation adjustment for every state in a given year. One limitation is that this does not account for differences in inflation or the cost of living across states.
+
+Dataset files:
+- [Original CPI dataset](data/raw/CPIAUCNS.csv)
+- [Cleaned annual CPI dataset](data/cleaned/cpi_annual_2015_2024.csv)
+
+#### Integrated Dataset
+After cleaning and standardizing the five datasets, we combined them into a single dataset containing 500 records and 11 columns. Each row represents one state during a specific year between 2015 and 2024.
+
+The integrated dataset includes geographic identifiers, year, home value, median household income, unemployment rate, and mortgage rate. It also includes three calculated variables: the home value-to-income ratio, inflation-adjusted home value, and inflation-adjusted household income.
+
+Organizing the data by state and year makes it easier to compare economic conditions across states and see how they have changed over time. Keeping the raw, cleaned, and integrated datasets in separate folders also makes it easier for others to follow our process and understand how the original data was changed throughout the project.
+
+Dataset file:
+- [Final integrated housing and economic dataset](data/integrated/integrated_housing_economic_2015_2024.csv)
+
+#### Ethical and Legal Considerations
+All five datasets were collected from publicly available sources and contain information at the state or national level. None of our datasets include personal information, such as names, addresses, or personal financial records. Because of this, there are fewer privacy concerns when using and sharing the data.
+
+The median household income dataset from the U.S. Census Bureau is publicly available government data. The unemployment and CPI datasets originally provided by the Bureau of Labor Statistics (BLS) are in the public domain and can be used without specific permission. We acknowledge both organizations as the original sources of the data and follow the [Census Bureau citation guidelines](https://www.census.gov/about/policies/citation.html) and [BLS copyright guidelines](https://www.bls.gov/opub/copyright-information.htm).
+
+The mortgage rate dataset is copyrighted by Freddie Mac and was accessed through [FRED](https://fred.stlouisfed.org/legal/). According to the FRED Terms of Use, this dataset can be used with proper attribution, subject to applicable restrictions. We acknowledge Freddie Mac as the original data provider and FRED as the platform used to obtain the data.
+
+The Zillow Home Value Index is publicly available through Zillow Research for data analysis. However, Zillow retains ownership of its data, and public access does not automatically grant permission to redistribute the original dataset. We acknowledge Zillow Research as the original source and recognize the restrictions outlined in the [Zillow Terms of Use](https://www.zillow.com/corporate/terms-of-use/). Permission to redistribute the original CSV requires further confirmation.
+
+We also recognize that it is important to present our findings accurately. State-level averages do not reflect the financial situation of every individual or household, and our datasets may not capture differences in housing affordability within each state. Additionally, just because economic conditions and home values are related does not mean that one directly causes the other. These limitations should be kept in mind when reviewing and sharing our results. 
+
+Additional information about the terms of use for each dataset can be found in our [Data Licensing documentation](DATA_LICENSE.md). Our group's original software is licensed under the [MIT License](LICENSE). This license does not apply to the third-party datasets used in our project.
+
+### Data Quality
+Before cleaning and combining our datasets, we reviewed their overall quality to identify any issues that could affect our analysis. Since our five datasets came from different sources, we expected differences in formatting, how often the data was reported, geographic coverage, and data availability. We focused on four main areas of data quality: accuracy, completeness, timeliness, and consistency. We also checked the quality of our final integrated dataset to make sure everything was combined correctly.
+
+#### Accuracy
+To make sure our analysis was based on reliable data, we collected our datasets from reliable sources, including Zillow Research, the U.S. Census Bureau, the Bureau of Labor Statistics, and Freddie Mac. These organizations regularly collect and publish housing and economic data. However, using reliable sources does not mean that every value is completely accurate.
+
+The Zillow Home Value Index provides estimates of typical home values rather than actual sale prices. Similarly, the median household income data from the ACS is based on survey responses rather than exact income information from every household.
+
+We also looked at whether unusual values were caused by actual economic conditions or errors in the data. For example, the highest unemployment rate in our original dataset was 30.5% in Nevada in April 2020. Although this value was unusually high, it reflected the economic impact of the COVID-19 pandemic. We decided to keep this value because removing it would not accurately reflect what was happening during that time.
+
+For the household income dataset, our cleaning script was designed to identify income values of zero or less and treat them as missing to avoid including potentially incorrect values in our analysis.
+
+#### Completeness 
+We checked the completeness of our datasets by looking for missing values, missing records, and gaps in state and year coverage. Most of our datasets had the information we needed for our selected time period.
+
+The original Zillow dataset contains monthly home values for all 50 states and the District of Columbia. Between 2015 and 2024, we found one missing monthly home value in the original dataset. The cleaned Zillow dataset contains 500 annual records with no missing values or duplicate state-year combinations.
+
+The original unemployment dataset contains 6,120 monthly records with no missing values or duplicates. The mortgage rate dataset contains 521 weekly records with no missing values or duplicate dates. The CPI dataset also contains all 120 expected monthly records from 2015 to 2024.
+
+The main issue with completeness was in the median household income dataset. The U.S. Census Bureau did not release its standard ACS one-year estimates for 2020 because of difficulties collecting data during the COVID-19 pandemic. Because of this, household income data was missing for that year. Instead of removing the entire year or estimating the missing values, we decided to keep the 2020 records and leave the income values blank. This allowed us to continue analyzing home values, unemployment rates, and mortgage rates across the full ten-year period.
+
+#### Timeliness
+Our project focuses on home values and economic conditions from 2015 to 2024. Some of our original datasets contain data outside of this time period, but we limited our analysis to these ten years to keep everything consistent.
+
+We also considered how often each dataset was reported. Zillow home values, unemployment rates, and CPI were reported monthly, while mortgage rates were reported weekly. Household income was already reported annually. To make our datasets easier to compare, we calculated annual averages for the monthly and weekly data.
+
+Using annual averages helped us see long-term trends across states, but we lost some details from the original data. For example, sudden changes in unemployment or mortgage rates throughout the year may not be fully captured in an annual average.
+
+#### Consistency
+Consistency was important because our datasets had different formats, column names, geographic identifiers, and data types.
+
+The original Zillow dataset was in a wide format, while the other datasets had observations in separate rows. We reorganized the Zillow dataset so that each row represented a specific state and year.
+
+We also made sure geographic identifiers were consistent so that records from different sources could be matched correctly. This included using the same state names and storing state FIPS codes as two-character strings to keep leading zeros. We also limited our integrated dataset to the 50 U.S. states, leaving out the District of Columbia and Puerto Rico.
+
+Since mortgage rates and CPI were reported nationally, we matched these datasets by year instead of by state and year. Each state received the same national value for a given year. These steps helped us keep the structure consistent across all five datasets.
+
+#### Post-Integration Data Quality Assessment
+After combining our datasets, we ran additional quality checks in our [data integration script](scripts/03_integrate_data.py) to make sure everything was combined correctly.
+
+Our [final integrated dataset](data/integrated/integrated_housing_economic_2015_2024.csv) contains 500 records and 11 columns, covering all 50 states from 2015 to 2024. There are no duplicate state-year combinations or missing values in the home value, unemployment rate, or mortgage rate columns.
+
+As expected, there are 50 missing household income values, all from 2020. This also led to 50 missing values in both the home value-to-income ratio and inflation-adjusted household income columns. These missing values were expected and were not the result of errors during integration.
+
+We also used one-to-one and many-to-one join validation to make sure records were not accidentally duplicated when combining the datasets. The final dataset uses consistent geographic identifiers, annual records, and units of measurement. Monetary values were also adjusted to 2024 dollars to make comparisons across years easier.
+
+These checks helped confirm that our datasets were combined correctly while maintaining coverage of all 50 states from 2015 to 2024. More details about our quality checks can be found in our [Integration and Data Quality Documentation](docs/integration_and_data_quality.md).
+
+### Data Cleaning
+After reviewing the quality of our datasets, we cleaned the data to address the issues we found. Since our datasets came from different sources, we needed to make their formats consistent before combining them. Our main cleaning steps included removing unnecessary columns, filtering records, changing data types, standardizing geographic identifiers, and calculating annual averages. We used Python and pandas for these steps, which are documented in our [data cleaning script](scripts/02_clean_data.py). We also kept the original and cleaned datasets separate to make it easier to track the changes we made throughout the process.
+
+#### Zillow Home Value Index (ZHVI)
+The original Zillow dataset contained several geographic identifier columns and monthly home values outside of our selected time period. We removed unnecessary columns and kept only the RegionName column and monthly home values from 2015 to 2024. This helped us keep only the information relevant to our project.
+
+Since the original dataset was in a wide format, we used the pandas melt() function to convert it into a long format, where each row represented a state and month. We then extracted the year from each date and calculated the average home value for each state and year. We also removed the District of Columbia since our analysis focuses on the 50 U.S. states.
+
+Lastly, we renamed the columns to make them easier to understand. After cleaning, the [cleaned Zillow dataset](data/cleaned/zillow_home_values_cleaned.csv) contained 500 records, with one record for each state and year. These changes helped make the dataset more consistent and easier to combine with our other datasets.
+
+#### Median Household Income (ACS)
+For the household income dataset, we renamed the original Census columns to make them easier to understand. For example, we renamed B19013_001E to median_household_income to better describe what the column represents.
+
+We converted household income values to a numeric data type and treated any invalid values or values of zero or less as missing. This helped prevent incorrect values from affecting our analysis. We also removed extra spaces from state names and formatted state FIPS codes as two-character strings to keep leading zeros.
+
+As mentioned in our data quality assessment, the standard ACS one-year estimates were unavailable for 2020. We decided to leave these values missing rather than estimate or replace them, since doing so could affect the accuracy of our results.
+
+Since household income was already reported annually, we did not need to calculate annual averages. The [cleaned household income dataset](data/cleaned/census_income_cleaned.csv) was then ready to be combined with our other datasets using state FIPS codes and year.
+
+#### State Unemployment Rates
+The original unemployment dataset contained monthly data, which did not match the annual format needed for our analysis. To fix this, we converted the date column to a datetime format and made sure unemployment rates were stored as numeric values.
+
+We then grouped the data by state FIPS code, state abbreviation, state name, and year to calculate the average annual unemployment rate for each state. We also rounded the rates to two decimal places.
+
+We reviewed unusually high unemployment rates, especially those recorded during the COVID-19 pandemic. We decided to keep these values because they reflected actual economic conditions rather than errors in the data.
+
+The [cleaned unemployment dataset](data/cleaned/state_unemployment_annual_2015_2024.csv) contains 510 annual records, including the District of Columbia, which was later removed when we combined the datasets.
+
+#### 30-Year Fixed Mortgage Rates
+The original mortgage rate dataset contained weekly records. We converted the dates to a datetime format and extracted the year and month from each date.
+
+We then calculated monthly and annual average mortgage rates. For the annual dataset, we used the original weekly values instead of averaging the monthly averages. We also kept track of how many weekly records were used for each annual average and rounded the mortgage rates to three decimal places.
+
+Since mortgage rates are reported nationally, the cleaned annual dataset contains one record per year. Calculating annual averages helped make the data consistent with our other datasets and allowed us to combine them by year.
+
+We saved the cleaned data in two separate files: a [monthly mortgage rate dataset](data/cleaned/mortgage30us_monthly_2015_2024.csv) and an [annual mortgage rate dataset](data/cleaned/mortgage30us_annual_2015_2024.csv). 
+
+#### Consumer Price Index (CPI)
+The original CPI dataset contained monthly records. Like our other datasets, we converted the dates to a datetime format, extracted the year, and calculated annual average CPI values.
+
+We also made sure each year had all 12 monthly records since missing months could affect the accuracy of the annual average and inflation adjustment.
+
+We used 2024 as our base year and calculated an inflation adjustment factor by dividing the 2024 annual CPI by the annual CPI for each year. We later used this factor to convert home values and household incomes into 2024 dollars.
+
+The [cleaned CPI dataset](data/cleaned/cpi_annual_2015_2024.csv) contains ten annual records, making it easier to compare home values and household incomes across different years while accounting for inflation.
+
+#### Preparing the Datasets for Integration
+After cleaning all five datasets, we checked the number of records, missing values, and duplicate identifiers. All of our cleaning steps were included in our Python script so that others could repeat the same process without manually editing the datasets.
+
+By making geographic identifiers consistent, converting data into annual values, and handling missing or invalid values, we prepared our datasets to be combined. State-level datasets were matched by state identifiers and year, while national-level datasets were matched by year alone. These steps helped improve the quality and consistency of our data while keeping the information needed to answer our research questions.
+
+### Findings
+[Place Holder]
