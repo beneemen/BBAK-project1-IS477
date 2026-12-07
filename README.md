@@ -126,6 +126,8 @@ Applying this model demonstrates how our project incorporates data curation prac
 ### Data Profile
 Our project uses five datasets collected from Zillow Research, the U.S. Census Bureau, and Federal Reserve Economic Data (FRED). Each dataset provides information about a different aspect of housing values or economic conditions in the United States. Since our research focuses on changes across states from 2015 to 2024, we organized our data to represent annual observations for all 50 states. All datasets are stored as CSV files, which makes them easy to access, process, and integrate using Python. We organized our data into three separate folders for raw, cleaned, and integrated datasets to keep track of the different stages of our project.
 
+Detailed variable definitions, data types, units, sources, and missing value information are available in our [Data Dictionary](docs/data_dictionary.md).
+
 ##### Zillow Home Value Index (ZHVI)
 The Zillow Home Value Index (ZHVI) dataset was collected from [Zillow Research](https://www.zillow.com/research/data/). This dataset provides estimated typical home values across different geographic regions in the United States. We selected the state-level dataset because our research focuses on comparing housing values across states rather than individual cities or properties.
 
