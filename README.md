@@ -348,4 +348,36 @@ After cleaning all five datasets, we checked the number of records, missing valu
 By making geographic identifiers consistent, converting data into annual values, and handling missing or invalid values, we prepared our datasets to be combined. State-level datasets were matched by state identifiers and year, while national-level datasets were matched by year alone. These steps helped improve the quality and consistency of our data while keeping the information needed to answer our research questions.
 
 ### Findings
-[Place Holder]
+After cleaning and integrating our datasets, we developed a final dataset consisting of 500 observations representing all 50 U.S. states from 2015 to 2024. Using this dataset, we examined the relationships between housing values and economic conditions, focusing on household income, unemployment, and housing affordability. Our analysis results are available in the analysis summary.
+
+#### Changes in Home Values 
+Our findings demonstrated a substantial increase in typical home values across the United States throughout the study period. The average typical home value across states increased from approximately $202,225 in 2015 to $365,651 in 2024. The median percentage increase across states was 82% in nominal dollars and 38% after adjusting for inflation. This difference demonstrates the importance of accounting for inflation when comparing housing values over time.
+
+Idaho experienced the largest nominal increase in home values at 144%, followed by Florida at 119% and Utah at approximately 116%. In comparison, North Dakota and Louisiana experienced smaller increases of 18% and 20%, respectively. Both North Dakota and Louisiana experienced declines in inflation-adjusted home values. These findings demonstrate that housing market growth varied considerably across states.
+
+![Annual average home value by state](outputs/figures/rq1_home_values_by_state.png)
+
+#### Relationship Between Household Income and Home Values
+Our analysis identified a strong positive relationship between median household income and typical home values. Across 450 observations with available income data, the Pearson correlation coefficient was 0.822. After adjusting for inflation, the correlation remained positive at 0.763.
+
+These results suggest that states and years with higher median household incomes generally had higher home values. However, this relationship does not establish causation, as other economic and geographic factors may influence both variables.
+
+![Household income and home values](outputs/figures/rq2_income_vs_home_value.png)
+
+#### Relationship Between Unemployment and Home Values
+Unlike household income, unemployment demonstrated a relatively weak relationship with home values. The overall correlation coefficient was -0.070, with a p-value of 0.120, indicating that the pooled relationship was not statistically significant at the 0.05 significance level.
+
+However, when examining changes within individual states and excluding 2020, the correlation became more negative at -0.380. This demonstrates how different analytical approaches and unusual economic conditions can influence the interpretation of results.
+
+![Unemployment and home values](outputs/figures/rq3_unemployment_vs_home_value.png)
+
+#### Changes in Housing Affordability
+To examine housing affordability, we calculated the ratio of typical home value to median household income. The average ratio across states increased from 3.54 in 2015 to 4.41 in 2024. Furthermore, 48 of the 50 states experienced an increase in this ratio, suggesting that housing values generally grew faster than household incomes.
+
+Idaho experienced the largest increase in its ratio at 1.74, followed by Montana at 1.62 and Washington at 1.59. Louisiana and North Dakota were the only states that experienced decreases.
+
+Although this ratio does not account for all housing-related expenses, it provides a useful indicator of how housing affordability has changed over time.
+
+![Changes in housing affordability](outputs/figures/rq4_value_to_income_change.png)
+
+Overall, our findings highlight substantial changes in housing values and affordability across the United States. By integrating multiple complementary datasets, we were able to examine relationships that would not have been possible using housing data alone. Our findings also demonstrate the importance of consistent geographic identifiers, temporal alignment, and inflation adjustments when conducting comparative economic analysis. 
