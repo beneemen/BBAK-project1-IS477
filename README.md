@@ -348,7 +348,7 @@ After cleaning all five datasets, we checked the number of records, missing valu
 By making geographic identifiers consistent, converting data into annual values, and handling missing or invalid values, we prepared our datasets to be combined. State-level datasets were matched by state identifiers and year, while national-level datasets were matched by year alone. These steps helped improve the quality and consistency of our data while keeping the information needed to answer our research questions.
 
 ### Findings
-After cleaning and integrating our datasets, we developed a final dataset consisting of 500 observations representing all 50 U.S. states from 2015 to 2024. Using this dataset, we examined the relationships between housing values and economic conditions, focusing on household income, unemployment, and housing affordability. Our analysis results are available in the analysis summary.
+After cleaning and integrating our datasets, we developed a [final integrated dataset](data/integrated/integrated_housing_economic_2015_2024.csv) consisting of 500 observations representing all 50 U.S. states from 2015 to 2024. Using this dataset, we examined the relationships between housing values and economic conditions, focusing on household income, unemployment, and housing affordability. Our analysis results are available in the [analysis summary](outputs/analysis_summary.txt).
 
 #### Changes in Home Values 
 Our findings demonstrated a substantial increase in typical home values across the United States throughout the study period. The average typical home value across states increased from approximately $202,225 in 2015 to $365,651 in 2024. The median percentage increase across states was 82% in nominal dollars and 38% after adjusting for inflation. This difference demonstrates the importance of accounting for inflation when comparing housing values over time.
@@ -381,3 +381,31 @@ Although this ratio does not account for all housing-related expenses, it provid
 ![Changes in housing affordability](outputs/figures/rq4_value_to_income_change.png)
 
 Overall, our findings highlight substantial changes in housing values and affordability across the United States. By integrating multiple complementary datasets, we were able to examine relationships that would not have been possible using housing data alone. Our findings also demonstrate the importance of consistent geographic identifiers, temporal alignment, and inflation adjustments when conducting comparative economic analysis. 
+
+All numerical results and visualizations were generated using our [data analysis script](scripts/04_analyze.py), with additional numerical results available in our [output tables](outputs/tables/).
+
+### Future Work 
+
+#### Lessons Learned
+Throughout this project, our group gained a better understanding of the importance of data quality, cleaning, integration, and reproducibility when working with multiple data sources. Although our initial goal was to examine the relationship between housing values and economic conditions, a significant portion of our project involved preparing the datasets before conducting our analysis. We learned that the reliability of our findings depends heavily on the quality of the underlying data.
+
+One of our biggest takeaways was the importance of establishing a consistent structure across datasets. Since our datasets contained different reporting frequencies, geographic identifiers, and formats, we needed to make several cleaning decisions before integration. Establishing a consistent state-year structure allowed us to successfully combine information from five different datasets.
+
+We also learned that missing values and unusual observations should not always be removed or replaced. For example, we decided to preserve the missing household income values for 2020 rather than introduce potentially inaccurate estimates. Similarly, unusually high unemployment rates during the COVID-19 pandemic represented actual economic conditions rather than errors in the data. These decisions helped us understand the importance of considering the context behind data quality issues.
+
+#### Expanding Our Data Sources
+In the future, we could incorporate additional datasets to better understand the factors that influence housing values. Some potential variables include population growth, housing supply, construction costs, property taxes, and migration patterns. These variables could help us better understand why certain states experienced larger increases in housing values than others.
+
+Additionally, our current measure of housing affordability primarily focuses on the relationship between typical home values and median household income. Future work could incorporate estimated monthly mortgage payments, rental costs, and household expenses to develop a more comprehensive measure of affordability. Although our integrated dataset includes national mortgage rates, we could further explore how changes in interest rates affect the cost of purchasing a home.
+
+#### Expanding Geographic and Temporal Coverage
+Our current project focuses on annual observations across all 50 U.S. states between 2015 and 2024. One limitation of this approach is that state-level data may not accurately represent housing conditions within individual communities. Future work could examine housing values at the county or metropolitan level to better understand differences between urban, suburban, and rural areas.
+
+We could also expand our analysis to include a longer time period or use monthly observations to examine shorter-term changes in economic conditions. However, expanding our geographic and temporal coverage would require additional data cleaning, quality assessments, and integration strategies to ensure that the datasets remain consistent and comparable.
+
+#### Improving Analysis and Reproducibility
+Another opportunity for future work would be to explore more advanced statistical methods. While our current analysis primarily examines trends, correlations, and affordability ratios, future research could use regression models to examine multiple economic variables simultaneously. This could help us better understand the relationships between housing values and different economic conditions while accounting for additional factors.
+
+We could also continue improving the reproducibility of our project by expanding automated data quality checks, documenting software dependency versions, and improving our data acquisition process. These improvements would make it easier for future researchers to update our datasets, identify potential data quality issues, and reproduce our findings.
+
+Overall, this project helped us recognize that data curation is an essential part of conducting reliable data analysis. By continuing to improve our data sources, cleaning methods, documentation, and analytical approaches, future work could provide a more comprehensive understanding of housing affordability and economic conditions across the United States.
