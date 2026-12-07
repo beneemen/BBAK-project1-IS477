@@ -351,7 +351,7 @@ By making geographic identifiers consistent, converting data into annual values,
 After cleaning and integrating our datasets, we developed a [final integrated dataset](data/integrated/integrated_housing_economic_2015_2024.csv) consisting of 500 observations representing all 50 U.S. states from 2015 to 2024. Using this dataset, we examined the relationships between housing values and economic conditions, focusing on household income, unemployment, and housing affordability. Our analysis results are available in the [analysis summary](outputs/analysis_summary.txt).
 
 #### Changes in Home Values 
-Our findings demonstrated a substantial increase in typical home values across the United States throughout the study period. The average typical home value across states increased from approximately $202,225 in 2015 to $365,651 in 2024. The median percentage increase across states was 82% in nominal dollars and 38% after adjusting for inflation. This difference demonstrates the importance of accounting for inflation when comparing housing values over time.
+Our findings demonstrated a major increase in typical home values across the United States throughout the study period. The average typical home value across states increased from approximately $202,225 in 2015 to $365,651 in 2024. The median percentage increase across states was 82% in nominal dollars and 38% after adjusting for inflation. This difference demonstrates the importance of accounting for inflation when comparing housing values over time.
 
 Idaho experienced the largest nominal increase in home values at 144%, followed by Florida at 119% and Utah at approximately 116%. In comparison, North Dakota and Louisiana experienced smaller increases of 18% and 20%, respectively. Both North Dakota and Louisiana experienced declines in inflation-adjusted home values. These findings demonstrate that housing market growth varied considerably across states.
 
@@ -380,7 +380,7 @@ Although this ratio does not account for all housing-related expenses, it provid
 
 ![Changes in housing affordability](outputs/figures/rq4_value_to_income_change.png)
 
-Overall, our findings highlight substantial changes in housing values and affordability across the United States. By integrating multiple complementary datasets, we were able to examine relationships that would not have been possible using housing data alone. Our findings also demonstrate the importance of consistent geographic identifiers, temporal alignment, and inflation adjustments when conducting comparative economic analysis. 
+Overall, our findings highlight major changes in housing values and affordability across the United States. By integrating multiple datasets, we were able to examine relationships that would not have been possible using housing data alone. Our findings also demonstrate the importance of consistent geographic identifiers and inflation adjustments when conducting comparative economic analysis. 
 
 All numerical results and visualizations were generated using our [data analysis script](scripts/04_analyze.py), with additional numerical results available in our [output tables](outputs/tables/).
 
@@ -409,3 +409,110 @@ Another opportunity for future work would be to explore more advanced statistica
 We could also continue improving the reproducibility of our project by expanding automated data quality checks, documenting software dependency versions, and improving our data acquisition process. These improvements would make it easier for future researchers to update our datasets, identify potential data quality issues, and reproduce our findings.
 
 Overall, this project helped us recognize that data curation is an essential part of conducting reliable data analysis. By continuing to improve our data sources, cleaning methods, documentation, and analytical approaches, future work could provide a more comprehensive understanding of housing affordability and economic conditions across the United States.
+
+### Challenges
+Throughout our project, our group encountered several challenges related to data formatting, missing values, geographic consistency, data integration, and interpretation. Since our project involved combining five datasets from different sources, ensuring that the data was consistent and reliable was an important part of our workflow.
+
+#### Differences in Data Structure and Reporting Frequency
+One of our biggest challenges was that our datasets were organized differently and reported information at different frequencies. The Zillow dataset contained monthly home values in a wide format, while the household income dataset contained annual observations. Additionally, the unemployment and CPI datasets contained monthly observations, while the mortgage rate dataset contained weekly observations.
+
+To address these differences, we transformed the Zillow dataset into a long format and calculated annual averages for datasets containing monthly and weekly observations. This allowed us to establish a consistent state-year structure for integration. However, using annual averages also meant losing some information about short-term economic changes.
+
+#### Missing Household Income Data
+Another significant challenge was the absence of standard ACS one-year household income estimates for 2020 due to the COVID-19 pandemic. This created a gap in our dataset and limited our ability to examine housing affordability throughout the entire study period.
+
+Rather than estimating or replacing the missing values, we decided to preserve them. As a result, our household income and housing affordability analyses used 450 observations instead of the full 500. This decision helped us maintain the accuracy and transparency of our data without introducing potentially misleading estimates.
+
+#### Geographic Consistency and Data Integration
+Our datasets also differed in geographic coverage and identifiers. Some datasets included the District of Columbia and Puerto Rico, while our research focused specifically on the 50 U.S. states. We also needed to ensure that state names and FIPS codes were formatted consistently.
+
+To address these issues, we standardized geographic identifiers and used the cleaned Zillow dataset as the foundation for integration. We implemented join validation and additional integrity checks in our [data integration script](scripts/03_integrate_data.py) to prevent duplicate records and identify unexpected missing values.
+
+#### Unusual Economic Conditions
+The COVID-19 pandemic introduced unusual economic conditions during our selected time period. For example, Nevada experienced an unemployment rate of 30.5% in April 2020. Although this value was unusually high, it reflected actual economic conditions rather than an error in the data.
+
+This challenged us to distinguish between inaccurate data and legitimate extreme observations. We decided to retain these values and examine how excluding 2020 affected the relationship between unemployment and home values.
+
+#### Data Accessibility and Reproducibility
+Another challenge involved ensuring that our workflow could be reproduced by others. Since our datasets came from different organizations, we needed to consider their accessibility, licensing restrictions, and acquisition methods. Publicly available data does not necessarily mean that it can be freely redistributed.
+
+We organized our workflow into separate scripts and maintained separate folders for raw, cleaned, and integrated datasets. This helped improve the organization and transparency of our project. However, ensuring continued access to the original datasets remains an important consideration for long-term reproducibility.
+
+Overall, these challenges helped us understand that working with real-world data requires careful decision-making throughout the data curation process. Addressing these issues allowed us to develop an integrated dataset that supported our research questions while remaining transparent about its limitations.
+
+### Reproducing
+To support reproducibility for future work, our project is organized into separate scripts for data acquisition, cleaning, integration, and analysis. The following instructions describe how to reproduce our results using the existing project files provided. 
+
+#### Step 1) Clone the Repository
+Open a terminal and clone our GitHub repository using the following commands:
+
+```bash
+git clone https://github.com/beneemen/BBAK-project1-IS477.git
+cd BBAK-project1-IS477
+```
+
+#### Step 2) Install Software Needs
+Python 3.9 or later is required to execute our workflow. The necessary Python packages are listed in our [requirements.txt](requirements.txt) file.
+
+Install the required packages by running:
+
+```bash
+pip install -r requirements.txt
+```
+
+#### Step 3) Access all Datasets
+The available original datasets are located in the [raw data folder](data/raw/). The [data acquisition script](scripts/01_collect_data.py) can also be used to retrieve data from FRED and the U.S. Census Bureau.
+
+To retrieve Census data through the API, a Census API key is required. If the original Zillow dataset is unavailable, the workflow uses the existing cleaned Zillow dataset. This allows the remaining processing and analysis steps to run but does not independently reproduce the original Zillow cleaning process.
+
+#### Step 4) Execute Workflow
+
+From the root directory of the repository, run:
+
+```bash
+python run_all.py
+```
+
+The [run_all.py](run_all.py) script executes the following scripts in order:
+
+1. [02_clean_data.py](scripts/02_clean_data.py): Cleans and standardizes the datasets, handles missing values, and calculates annual averages.
+2. [03_integrate_data.py](scripts/03_integrate_data.py): Combines the cleaned datasets using geographic identifiers and year, performs integrity checks, and generates the final integrated dataset.
+3. [04_analyze.py](scripts/04_analyze.py): Conducts the analysis, calculates numerical results, and generates visualizations addressing our four research questions.
+
+#### Step 5) Review Results
+After executing the workflow, the generated results can be accessed in the following different locations:
+- [Cleaned datasets](data/cleaned/)
+- [Final integrated dataset](data/integrated/integrated_housing_economic_2015_2024.csv)
+- [Numerical result tables](outputs/tables/)
+- [Visualizations](outputs/figures/)
+- [Analysis summary](outputs/analysis_summary.txt)
+
+The final integrated dataset should contain 500 records and 11 columns, representing all 50 U.S. states from 2015 to 2024. There should be no duplicate state-year combinations, and the 50 missing household income values should correspond to 2020.
+
+Additional explanations of our integration process, analytical methods, and findings are available in our [Integration and Analysis Notebook](notebooks/Integration_and_Analysis.ipynb).
+
+By organizing our workflow into separate scripts and documenting the required steps, we hope and aim to make our project transparent, accessible, and reproducible for others. 
+### References
+
+#### Data Sources + References 
+- Zillow Research. (n.d.). *Zillow Home Value Index (ZHVI).* https://www.zillow.com/research/data/
+
+- U.S. Census Bureau. (2015–2024). *American Community Survey 1-Year Estimates, Table B19013: Median Household Income in the Past 12 Months.* https://data.census.gov/
+
+- U.S. Bureau of Labor Statistics. (n.d.). *State unemployment rates.* Federal Reserve Bank of St. Louis, FRED. https://fred.stlouisfed.org/
+
+- Freddie Mac. (n.d.). *30-Year Fixed Rate Mortgage Average in the United States (MORTGAGE30US).* Federal Reserve Bank of St. Louis, FRED. https://fred.stlouisfed.org/series/MORTGAGE30US
+
+- U.S. Bureau of Labor Statistics. (n.d.). *Consumer Price Index for All Urban Consumers: All Items in U.S. City Average (CPIAUCNS).* Federal Reserve Bank of St. Louis, FRED. https://fred.stlouisfed.org/series/CPIAUCNS
+
+#### Software and Tools Used
+- Python Software Foundation. (n.d.). *Python.* https://www.python.org/
+- pandas Development Team. (n.d.). *pandas.* https://pandas.pydata.org/
+- NumPy Developers. (n.d.). *NumPy.* https://numpy.org/
+- SciPy Developers. (n.d.). *SciPy.* https://scipy.org/
+- Matplotlib Development Team. (n.d.). *Matplotlib.* https://matplotlib.org/
+- Project Jupyter. (n.d.). *Jupyter Notebook.* https://jupyter.org/
+- Requests. (n.d.). *Requests: HTTP for Humans.* https://requests.readthedocs.io/
+- GitHub. (n.d.). *GitHub.* https://github.com/
+
+Additional information regarding software dependencies and data licensing can be found in the [requirements file](requirements.txt), [Data License](DATA_LICENSE.md), and [Software License](LICENSE).
