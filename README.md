@@ -128,6 +128,8 @@ Our project uses five datasets collected from Zillow Research, the U.S. Census B
 
 Detailed variable definitions, data types, units, sources, and missing value information are available in our [Data Dictionary](docs/data_dictionary.md).
 
+Machine-readable dataset metadata is available in our [metadata.json](metadata.json) file, which follows the [Schema.org Dataset standard](https://schema.org/Dataset) using JSON-LD.
+
 ##### Zillow Home Value Index (ZHVI)
 The Zillow Home Value Index (ZHVI) dataset was collected from [Zillow Research](https://www.zillow.com/research/data/). This dataset provides estimated typical home values across different geographic regions in the United States. We selected the state-level dataset because our research focuses on comparing housing values across states rather than individual cities or properties.
 
