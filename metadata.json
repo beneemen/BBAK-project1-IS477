@@ -1,0 +1,87 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Housing Prices and Economic Conditions in the United States (2015–2024)",
+  "description": "An integrated dataset examining relationships between housing values, household income, unemployment, mortgage rates, and housing affordability across all 50 U.S. states from 2015 to 2024.",
+  "url": "https://github.com/beneemen/BBAK-project1-IS477",
+  "creator": [
+    {
+      "@type": "Person",
+      "name": "Krissy Ho"
+    },
+    {
+      "@type": "Person",
+      "name": "Amanda Dorado"
+    },
+    {
+      "@type": "Person",
+      "name": "BJ Mensah"
+    },
+    {
+      "@type": "Person",
+      "name": "Ben Liang"
+    }
+  ],
+  "keywords": [
+    "Housing prices",
+    "Housing affordability",
+    "Household income",
+    "Unemployment",
+    "Mortgage rates",
+    "Inflation",
+    "United States",
+    "Data curation"
+  ],
+  "temporalCoverage": "2015/2024",
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "United States (50 states)"
+  },
+  "inLanguage": "en",
+  "measurementTechnique": "Integration of publicly available datasets, annual aggregation, geographic standardization, and inflation adjustment.",
+  "isBasedOn": [
+    {
+      "@type": "Dataset",
+      "name": "Zillow Home Value Index",
+      "url": "https://www.zillow.com/research/data/"
+    },
+    {
+      "@type": "Dataset",
+      "name": "ACS Median Household Income (B19013)",
+      "url": "https://data.census.gov/"
+    },
+    {
+      "@type": "Dataset",
+      "name": "State Unemployment Rates",
+      "url": "https://fred.stlouisfed.org/"
+    },
+    {
+      "@type": "Dataset",
+      "name": "30-Year Fixed Rate Mortgage Average",
+      "url": "https://fred.stlouisfed.org/series/MORTGAGE30US"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Consumer Price Index",
+      "url": "https://fred.stlouisfed.org/series/CPIAUCNS"
+    }
+  ],
+  "variableMeasured": [
+    "state_name",
+    "state_abbr",
+    "state_fips",
+    "year",
+    "home_value",
+    "median_household_income",
+    "unemployment_rate",
+    "mortgage_rate",
+    "value_to_income",
+    "home_value_real",
+    "income_real"
+  ],
+  "distribution": {
+    "@type": "DataDownload",
+    "encodingFormat": "text/csv",
+    "contentUrl": "https://raw.githubusercontent.com/beneemen/BBAK-project1-IS477/main/data/integrated/integrated_housing_economic_2015_2024.csv"
+  }
+}
