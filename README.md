@@ -106,6 +106,23 @@ Our [analysis results](outputs/analysis_summary.txt) showed that home values inc
 
 Overall, this project helped us better understand housing trends and why data curation is important when working with real-world data. Throughout the process, we learned how differences in data sources, formats, and availability can affect the accuracy and reliability of our results. Our findings show connections between home values and economic conditions, but this does not mean that one directly causes the other. We also learned the importance of cleaning, organizing, and documenting our data so that others can easily understand our work, reproduce our results, and build on our findings.
 
+### Data Curation Lifecycle Model
+Our project's workflow aligns with the [USGS Science Data Lifecycle Model](https://www.usgs.gov/data-management/data-lifecycle), which emphasizes effective data management throughout the research process.
+
+- **Plan:** Established our research questions, identified relevant datasets, and determined the geographic and temporal scope of our project.
+- **Acquire:** Collected five complementary datasets from Zillow, the U.S. Census Bureau, and FRED.
+- **Process:** Cleaned, standardized, and integrated datasets into a consistent state-year format.
+- **Analyze:** Examined relationships between housing values and economic conditions through descriptive statistics, correlations, and visualizations.
+- **Preserve:** Organized datasets, scripts, and documentation within our GitHub repository to support future use.
+- **Publish/Share:** Made our project documentation, datasets, methodology, and findings accessible through GitHub.
+
+The USGS model also emphasizes three activities throughout the data lifecycle:
+- **Describe (Metadata):** Documenting data sources, variables, and processing decisions.
+- **Manage Quality:** Assessing data completeness, accuracy, consistency, and timeliness before and after cleaning.
+- **Backup and Secure:** Using GitHub version control to maintain a history of project changes and support recovery of committed files.
+
+Applying this model demonstrates how our project incorporates data curation practices beyond just data analysis, including documentation, quality management, reproducibility, and accessibility when working with our data.
+
 ### Data Profile
 Our project uses five datasets collected from Zillow Research, the U.S. Census Bureau, and Federal Reserve Economic Data (FRED). Each dataset provides information about a different aspect of housing values or economic conditions in the United States. Since our research focuses on changes across states from 2015 to 2024, we organized our data to represent annual observations for all 50 states. All datasets are stored as CSV files, which makes them easy to access, process, and integrate using Python. We organized our data into three separate folders for raw, cleaned, and integrated datasets to keep track of the different stages of our project.
 
@@ -516,3 +533,6 @@ By organizing our workflow into separate scripts and documenting the required st
 - GitHub. (n.d.). *GitHub.* https://github.com/
 
 Additional information regarding software dependencies and data licensing can be found in the [requirements file](requirements.txt), [Data License](DATA_LICENSE.md), and [Software License](LICENSE).
+
+#### Additional References 
+- U.S. Geological Survey. (n.d.). *Science Data Lifecycle Model.* https://www.usgs.gov/data-management/data-lifecycle
