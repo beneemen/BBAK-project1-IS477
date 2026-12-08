@@ -13,11 +13,11 @@ IS 477 course project. We study how median household income, unemployment, and m
 ## Quick start: reproduce the results
 
 ```bash
-pip install -r requirements.txt      # Python 3.9+
-python run_all.py                    # clean -> integrate -> analyze (about 10 seconds)
+pip install -r requirements.txt
+python run_all.py  # verify/collect -> clean -> integrate -> analyze
 ```
 
-`run_all.py` runs the scripts in `scripts/` in order and stops with an error if any step fails (the integration step also stops if its data checks fail). It uses the raw files already stored in `data/raw/`, so no internet connection or API key is needed. When it finishes you will have:
+`run_all.py` runs all four scripts in `scripts/` in order and stops with an error if any step fails. The workflow begins by verifying the integrity of the raw datasets against the SHA-256 hashes stored in `data/raw/checksums.sha256`. It then cleans, integrates, and analyzes the data. When all required raw files are available locally and match their expected checksums, no internet connection or API key is needed. When it finishes you will have:
 
 | Output | Location |
 |---|---|
@@ -32,7 +32,7 @@ For an explained, step-by-step version of the integration and analysis with inte
 
 | Step | Script | What it does |
 |---|---|---|
-| 1. Collect (optional) | `scripts/01_collect_data.py` | Re-downloads the raw FRED data (mortgage, CPI, state unemployment) and, with `--census` and a `CENSUS_API_KEY`, the Census income data. Run with `python run_all.py --collect`. Not needed to reproduce our results. |
+| 1. Collect and Verify | scripts/01_collect_data.py | Verifies raw datasets against stored SHA-256 checksums, downloads missing files when possible, and detects changes in source data. Stops the workflow if an existing raw file fails checksum verification. |
 | 2. Clean | `scripts/02_clean_data.py` | Cleans each raw dataset, prints its quality checks (rows, missing values, duplicate keys), and saves the result to `data/cleaned/`. |
 | 3. Integrate | `scripts/03_integrate_data.py` | Joins the cleaned datasets by state and year, runs integrity checks, and saves `data/integrated/`. |
 | 4. Analyze | `scripts/04_analyze.py` | Answers the four research questions and saves tables, figures, and a summary to `outputs/`. |
@@ -42,13 +42,15 @@ Shared file paths and constants are in `scripts/config.py`.
 ## Repository layout
 
 ```
-run_all.py                 runs the whole workflow
-requirements.txt
+run_all.py                 verifies data and runs the whole workflow
+requirements.txt           minimum Python package versions
+requirements-freeze.txt    exact package versions tested on macOS
 data/
   raw/   original files as downloaded from data sources
+    checksums.sha256       expected SHA-256 hashes for the five raw datasets
   cleaned/                 one cleaned file per dataset
   integrated/              final state-year dataset
-scripts/                   01_collect, 02_clean, 03_integrate, 04_analyze, config
+scripts/                   collect and verify, clean, integrate, analyze, config
 notebooks/
   Integration_and_Analysis.ipynb   explained version of steps 3-4
   original/                        the team's original exploration and cleaning notebooks, kept for provenance
@@ -74,6 +76,17 @@ See [`docs/integration_and_data_quality.md`](docs/integration_and_data_quality.m
 - The standard 2020 ACS 1-year estimates were not released, so income is missing for 2020. We keep those rows and leave income blank (no imputation).
 - Monthly and weekly series are averaged to annual values. Mortgage rates and CPI are national and are joined on year only.
 - Every join is validated as one-to-one (state-year) or many-to-one (year), and the integration script fails if any integrity check does not pass.
+
+### SHA-256 Checksum Verification
+To ensure data integrity and reproducibility, SHA-256 checksums were generated for all five raw datasets and stored in `data/raw/checksums.sha256`.
+
+The `01_collect_data.py` script automatically verifies the raw files against their expected checksums before data cleaning and integration.
+- Matching checksums confirm that the files are unchanged from their recorded versions.
+- Mismatched checksums for existing local files stop the workflow to prevent the use of unexpectedly modified or corrupted data.
+- Newly downloaded files with different checksums are flagged as `UPDATED/DRIFT`, indicating potential changes to the source data.
+- Expected checksums can be intentionally updated using the `--update-checksums` flag.
+
+Because external data providers may revise their datasets, downloading newer versions may produce different analytical results.
 
 ## Final report
 ### Housing Prices and Economic Conditions in the United States
@@ -427,7 +440,7 @@ We could also expand our analysis to include a longer time period or use monthly
 #### Improving Analysis and Reproducibility
 Another opportunity for future work would be to explore more advanced statistical methods. While our current analysis primarily examines trends, correlations, and affordability ratios, future research could use regression models to examine multiple economic variables simultaneously. This could help us better understand the relationships between housing values and different economic conditions while accounting for additional factors.
 
-We could also continue improving the reproducibility of our project by expanding automated data quality checks, documenting software dependency versions, and improving our data acquisition process. These improvements would make it easier for future researchers to update our datasets, identify potential data quality issues, and reproduce our findings.
+We could also continue improving the reproducibility of our project by expanding automated data quality checks, testing the workflow across different operating systems, and improving long-term access to the original datasets. These improvements would make it easier for future researchers to update our datasets, identify potential data quality issues, and reproduce our findings.
 
 Overall, this project helped us recognize that data curation is an essential part of conducting reliable data analysis. By continuing to improve our data sources, cleaning methods, documentation, and analytical approaches, future work could provide a more comprehensive understanding of housing affordability and economic conditions across the United States.
 
@@ -480,11 +493,22 @@ Install the required packages by running:
 ```bash
 pip install -r requirements.txt
 ```
+For more precise reproducibility, [requirements-freeze.txt](requirements-freeze.txt) records the exact Python package versions used to test the workflow on macOS with Python 3.13.5.
+
+To recreate the tested environment on macOS using Python 3.13.5, run:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-freeze.txt
+```
+
+While `requirements.txt` specifies the minimum package requirements, `requirements-freeze.txt` provides an exact record of the tested dependencies. Users on other operating systems may prefer to use `requirements.txt` for compatibility.
 
 #### Step 3) Access all Datasets
-The available original datasets are located in the [raw data folder](data/raw/). The [data acquisition script](scripts/01_collect_data.py) can also be used to retrieve data from FRED and the U.S. Census Bureau.
+The available original datasets are located in the [raw data folder](data/raw/). The [data acquisition script](scripts/01_collect_data.py) automatically verifies the integrity of the raw datasets against the SHA-256 checksums stored in `data/raw/checksums.sha256`. If required files are missing, the script retrieves them from their original sources when possible.
 
-To retrieve Census data through the API, a Census API key is required. All five original datasets are available in the raw data folder, allowing users to reproduce the data cleaning, integration, and analysis processes.
+A Census API key is only required when downloading Census data through the API. All five original datasets are currently available in the raw data folder, allowing users to reproduce the data cleaning, integration, and analysis processes without an API key.
 
 #### Step 4) Execute Workflow
 
@@ -494,11 +518,23 @@ From the root directory of the repository, run:
 python run_all.py
 ```
 
-The [run_all.py](run_all.py) script executes the following scripts in order:
+The `run_all.py` script automatically executes the following four steps in order:
 
-1. [02_clean_data.py](scripts/02_clean_data.py): Cleans and standardizes the datasets, handles missing values, and calculates annual averages.
-2. [03_integrate_data.py](scripts/03_integrate_data.py): Combines the cleaned datasets using geographic identifiers and year, performs integrity checks, and generates the final integrated dataset.
-3. [04_analyze.py](scripts/04_analyze.py): Conducts the analysis, calculates numerical results, and generates visualizations addressing our four research questions.
+1. `01_collect_data.py`: Verifies raw datasets using SHA-256 checksums and downloads missing files when possible.
+2. `02_clean_data.py`: Cleans and standardizes the raw datasets.
+3. `03_integrate_data.py`: Combines the cleaned datasets and performs data quality checks.
+4. `04_analyze.py`: Conducts the analysis and generates tables and visualizations.
+
+**Optional Commands**
+
+| Command | Purpose |
+| --- | --- |
+| `python run_all.py --collect` | Re-downloads FRED datasets. |
+| `python run_all.py --census` | Re-downloads Census data using an API key. |
+| `python run_all.py --collect --census` | Re-downloads both FRED and Census datasets. |
+| `python run_all.py --update-checksums` | Intentionally updates the stored SHA-256 checksums. |
+
+If newly downloaded data differs from the recorded versions, the workflow reports data drift and continues. Updated datasets may produce different analytical results. Subsequent runs may require restoring the original files or intentionally updating the expected checksums.
 
 #### Step 5) Review Results
 After executing the workflow, the generated results can be accessed in the following different locations:
