@@ -45,7 +45,7 @@ Shared file paths and constants are in `scripts/config.py`.
 run_all.py                 runs the whole workflow
 requirements.txt
 data/
-  raw/                     files as downloaded (Zillow raw file is not stored, see below)
+  raw/   original files as downloaded from data sources
   cleaned/                 one cleaned file per dataset
   integrated/              final state-year dataset
 scripts/                   01_collect, 02_clean, 03_integrate, 04_analyze, config
@@ -484,7 +484,7 @@ pip install -r requirements.txt
 #### Step 3) Access all Datasets
 The available original datasets are located in the [raw data folder](data/raw/). The [data acquisition script](scripts/01_collect_data.py) can also be used to retrieve data from FRED and the U.S. Census Bureau.
 
-To retrieve Census data through the API, a Census API key is required. If the original Zillow dataset is unavailable, the workflow uses the existing cleaned Zillow dataset. This allows the remaining processing and analysis steps to run but does not independently reproduce the original Zillow cleaning process.
+To retrieve Census data through the API, a Census API key is required. All five original datasets are available in the raw data folder, allowing users to reproduce the data cleaning, integration, and analysis processes.
 
 #### Step 4) Execute Workflow
 
