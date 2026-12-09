@@ -4,6 +4,7 @@
   "name": "Housing Prices and Economic Conditions in the United States (2015–2024)",
   "description": "An integrated dataset examining relationships between housing values, household income, unemployment, mortgage rates, and housing affordability across all 50 U.S. states from 2015 to 2024.",
   "url": "https://github.com/beneemen/BBAK-project1-IS477",
+  "license": "https://github.com/beneemen/BBAK-project1-IS477/blob/main/DATA_LICENSE.md",
   "creator": [
     {
       "@type": "Person",
