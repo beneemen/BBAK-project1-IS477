@@ -11,3 +11,4 @@ Initially cleaned mortgage rate data. When datasets were ready for use, then int
 ## BJ:
 
 ## Krissy:
+Initially, I focused on collecting and cleaning the Zillow Home Value Index (ZHVI) dataset. This involved removing unnecessary columns, filtering the data to our selected time period, and converting monthly home values into annual averages. Toward the end of the project, I worked on writing and organizing several sections of the README, including the summary, data profile, data quality, and data cleaning sections. I also researched data licensing requirements and created the licensing documentation. 
