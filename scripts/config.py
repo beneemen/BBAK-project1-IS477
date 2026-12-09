@@ -12,7 +12,7 @@ START_YEAR, END_YEAR = 2015, 2024
 BASE_YEAR = 2024  # dollars are expressed in 2024 terms
 
 # Raw inputs (data/raw)
-ZILLOW_RAW = RAW / "zillow_home_values_raw.csv"          # manual download, NOT stored in the repo
+ZILLOW_RAW = RAW / "zillow_home_values_raw.csv"          # manual download from Zillow Research; stored in data/raw (see README)
 CENSUS_RAW = RAW / "census_income_raw.csv"
 UNEMP_RAW = RAW / "state_unemployment_monthly_2015_2024.csv"
 MORTGAGE_RAW = RAW / "MORTGAGE30US.csv"
