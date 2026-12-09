@@ -31,10 +31,10 @@ Initially, I focused on collecting and cleaning the Zillow Home Value Index (ZHV
 ## Quick start: reproduce the results
 
 Steps:
-1. Manually download the Zillow home values CSV.
-2. Place it in the input data folder using the filename expected by the project.
-3. Run the collection and integration scripts.
-4. Run the post-integration quality assessment.
+1. Manually download the Zillow home values CSV. Download from the link: https://www.zillow.com/research/data/, as mentioned in `DATA_LICENSE.md`
+3. Place it in the input data folder using the filename expected by the project.
+4. Run the collection and integration scripts.
+5. Run the post-integration quality assessment.
 
 ```bash
 pip install -r requirements.txt
