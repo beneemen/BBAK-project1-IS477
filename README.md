@@ -508,7 +508,7 @@ pip install -r requirements-freeze.txt
 While `requirements.txt` specifies the minimum package requirements, `requirements-freeze.txt` provides an exact record of the tested dependencies. Users on other operating systems may prefer to use `requirements.txt` for compatibility.
 
 #### Step 3) Access all Datasets
-The available original datasets are located in the [raw data folder](data/raw/). The [data acquisition script](scripts/01_collect_data.py) automatically verifies the integrity of the raw datasets against the SHA-256 checksums stored in `data/raw/checksums.sha256`. If required files are missing, the script retrieves them from their original sources when possible.
+The available original datasets are located in the [raw data folder](data/raw/). The [data acquisition script](scripts/01_collect_data.py) automatically verifies the integrity of the raw datasets against the [SHA-256 checksums](data/raw/checksums.sha256). If required files are missing, the script retrieves them from their original sources when possible.
 
 A Census API key is only required when downloading Census data through the API. All five original datasets are currently available in the raw data folder, allowing users to reproduce the data cleaning, integration, and analysis processes without an API key.
 
@@ -520,12 +520,12 @@ From the root directory of the repository, run:
 python run_all.py
 ```
 
-The `run_all.py` script automatically executes the following four steps in order:
+The [run_all.py](run_all.py) script automatically executes the following four steps in order:
 
-1. `01_collect_data.py`: Verifies raw datasets using SHA-256 checksums and downloads missing files when possible.
-2. `02_clean_data.py`: Cleans and standardizes the raw datasets.
-3. `03_integrate_data.py`: Combines the cleaned datasets and performs data quality checks.
-4. `04_analyze.py`: Conducts the analysis and generates tables and visualizations.
+1. [01_collect_data.py](scripts/01_collect_data.py): Verifies raw datasets using SHA-256 checksums and downloads missing files when possible.
+2. [02_clean_data.py](scripts/02_clean_data.py): Cleans and standardizes the raw datasets.
+3. [03_integrate_data.py](scripts/03_integrate_data.py): Combines the cleaned datasets and performs data quality checks.
+4. [04_analyze.py](scripts/04_analyze.py): Conducts the analysis and generates tables and visualizations.
 
 **Optional Commands**
 
