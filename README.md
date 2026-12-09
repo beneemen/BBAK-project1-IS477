@@ -2,13 +2,31 @@
 
 IS 477 course project. We study how median household income, unemployment, and mortgage rates relate to typical home values across the 50 U.S. states from 2015 to 2024. Our results are associations, not causal effects.
 
-**Team:** Krissy Ho, Amanda Dorado, BJ Mensah, Ben Liang
+**Contributors:** Krissy Ho, Amanda Dorado, BJ Mensah, Ben Liang
 
 ## Research questions
 1. How have typical home values changed across U.S. states from 2015 to 2024?
 2. What relationship exists between median household income and typical home values across states and years?
 3. How are state unemployment rates associated with typical home values?
 4. Which states experienced the largest changes in the ratio of typical home value to median household income?
+
+### Contributions by project partner:
+
+#### Amanda: 
+
+My initial contributions focused on data documentation and the acquisition and cleaning of U.S. Census household income data. I helped develop the data dictionary and metadata documentation and contributed to several sections of the README including Data Profile, Data Quality, Data Cleaning, Findings, Future Work, Challenges, Reproducing, and References. Toward the end of the project, I focused on improving reproducibility, verifying the workflow in a separate environment, and reviewing the repository to ensure it met the final project requirements.
+
+#### Ben: 
+
+Initially cleaned mortgage rate data. When datasets were ready for use, then integrated and analyzed all of them. After integration and analysis, reorganized the repository to be cleaner, follow more functional structure and added the scripts to run each step. Provided a run all script with options to run as is or to optionally re-collect data. Then, wrote parts of the readme in terms of introduction, research questions, workflow, repository layout, data sources, and details on integration and data quality. Worked with project partners to do several rounds of final refinement.
+
+#### BJ:
+
+Initially, I collected and cleaned the FRED state unemployment data for all 50 states and DC, converting monthly rates into annual averages for integration, and wrote my sections of the status report. Toward the end of the project, I added SHA-256 integrity checks to the data collection step so the workflow verifies every raw file before cleaning, flags changes in newly downloaded source data, and runs from acquisition through analysis with `run_all.py`. I also recorded the exact package versions in `requirements-freeze.txt`, tested the full workflow on a fresh copy of the repository, and reviewed the repository for licensing and documentation issues.
+
+#### Krissy:
+Initially, I focused on collecting and cleaning the Zillow Home Value Index (ZHVI) dataset. This involved removing unnecessary columns, filtering the data to our selected time period, and converting monthly home values into annual averages. Toward the end of the project, I worked on writing and organizing several sections of the README, including the summary, data profile, data quality, and data cleaning sections. I also researched data licensing requirements and created the licensing documentation. 
+
 
 ## Quick start: reproduce the results
 
@@ -563,26 +581,9 @@ The final integrated dataset should contain 500 records and 11 columns, represen
 
 Additional explanations of our integration process, analytical methods, and findings are available in our [Integration and Analysis Notebook](notebooks/Integration_and_Analysis.ipynb).
 
-By organizing our workflow into separate scripts and documenting the required steps, we hope and aim to make our project transparent, accessible, and reproducible for others. 
+By organizing our workflow into separate scripts and documenting the required steps, we hope and aim to make our project transparent, accessible, and reproducible for others.
+
 ### References
-
-#### Contributions by project partner:
-
-### Amanda: 
-
-My initial contributions focused on data documentation and the acquisition and cleaning of U.S. Census household income data. I helped develop the data dictionary and metadata documentation and contributed to several sections of the README including Data Profile, Data Quality, Data Cleaning, Findings, Future Work, Challenges, Reproducing, and References. Toward the end of the project, I focused on improving reproducibility, verifying the workflow in a separate environment, and reviewing the repository to ensure it met the final project requirements.
-
-### Ben: 
-
-Initially cleaned mortgage rate data. When datasets were ready for use, then integrated and analyzed all of them. After integration and analysis, reorganized the repository to be cleaner, follow more functional structure and added the scripts to run each step. Provided a run all script with options to run as is or to optionally re-collect data. Then, wrote parts of the readme in terms of introduction, research questions, workflow, repository layout, data sources, and details on integration and data quality. Worked with project partners to do several rounds of final refinement.
-
-### BJ:
-
-Initially, I collected and cleaned the FRED state unemployment data for all 50 states and DC, converting monthly rates into annual averages for integration, and wrote my sections of the status report. Toward the end of the project, I added SHA-256 integrity checks to the data collection step so the workflow verifies every raw file before cleaning, flags changes in newly downloaded source data, and runs from acquisition through analysis with `run_all.py`. I also recorded the exact package versions in `requirements-freeze.txt`, tested the full workflow on a fresh copy of the repository, and reviewed the repository for licensing and documentation issues.
-
-### Krissy:
-Initially, I focused on collecting and cleaning the Zillow Home Value Index (ZHVI) dataset. This involved removing unnecessary columns, filtering the data to our selected time period, and converting monthly home values into annual averages. Toward the end of the project, I worked on writing and organizing several sections of the README, including the summary, data profile, data quality, and data cleaning sections. I also researched data licensing requirements and created the licensing documentation. 
-
 
 #### Data Sources + References 
 - Zillow Research. (n.d.). *Zillow Home Value Index (ZHVI).* https://www.zillow.com/research/data/
