@@ -30,12 +30,21 @@ Initially, I focused on collecting and cleaning the Zillow Home Value Index (ZHV
 
 ## Quick start: reproduce the results
 
-Steps:
+#### Steps:
 1. Manually download the Zillow home values CSV. Download from the link: https://www.zillow.com/research/data/, as mentioned in `DATA_LICENSE.md`
 3. Place it in the input data folder using the filename expected by the project.
-4. Run the collection and integration scripts.
-5. Run the post-integration quality assessment.
+4. Optional Troubleshooting: You might have to update the project using
+```bash
+# Collects newest data
+python run_all.py --collect
 
+# If Zillow dataset fails check, then you might have to intentionally update checksums in the collect data script
+python scripts\01_collect_data.py --update-checksums
+```
+5. Run the collection and integration scripts.
+6. Run the post-integration quality assessment.
+
+#### After any kind of troubleshooting, the project should run properly through all of the scripts. This is the main command to run the process:
 ```bash
 pip install -r requirements.txt
 python run_all.py  # verify/collect -> clean -> integrate -> analyze
