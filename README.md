@@ -46,6 +46,14 @@ python run_all.py  # verify/collect -> clean -> integrate -> analyze
 
 For an explained, step-by-step version of the integration and analysis with interpretation of every result, open `notebooks/Integration_and_Analysis.ipynb` (run from the repo root or from `notebooks/`). It produces the same integrated dataset as the scripts.
 
+After running the four-step data pipeline, run the separate post-integration quality assessment:
+
+```bash
+python scripts/05_assess_quality.py
+```
+
+This script evaluates the integrated dataset for accuracy, completeness, timeliness, and consistency. It compares integrated values with the cleaned source datasets, checks expected missing values and annual coverage, and verifies that the final dataset has the expected structure. The assessment results are saved as a text report and a CSV file in the `outputs/` directory.
+
 ## Workflow
 
 | Step | Script | What it does |
@@ -54,6 +62,7 @@ For an explained, step-by-step version of the integration and analysis with inte
 | 2. Clean | [02_clean_data.py](scripts/02_clean_data.py) | Cleans each raw dataset, prints its quality checks, and saves the results to [data/cleaned/](data/cleaned/). |
 | 3. Integrate | [03_integrate_data.py](scripts/03_integrate_data.py) | Joins the cleaned datasets by state and year, runs integrity checks, and saves results to [data/integrated/](data/integrated/). |
 | 4. Analyze | [04_analyze.py](scripts/04_analyze.py) | Answers the four research questions and saves tables, figures, and a summary to [outputs/](outputs/). |
+| 5. Assess Quality | [05_assess_quality.py](scripts/05_assess_quality.py) | Independently evaluates the integrated dataset for accuracy, completeness, timeliness, and consistency. Saves a text report and CSV results to outputs/. |
 
 Shared file paths and constants are in `scripts/config.py`.
 
