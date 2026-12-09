@@ -2,6 +2,21 @@
 
 This document records how each dataset was assessed and cleaned, how the datasets were integrated, and why each decision was made. The steps are implemented in `scripts/02_clean_data.py` and `scripts/03_integrate_data.py`, and explained step by step in `notebooks/Integration_and_Analysis.ipynb`.
 
+## Integration Feasibility
+
+Integrating these five datasets was feasible because they contain compatible information about U.S. states and years between 2015 and 2024. Although the original datasets differ in format and reporting frequency, their variables can be standardized into a common annual structure.
+
+The Zillow dataset provides monthly home value estimates for each state, while the unemployment and CPI datasets provide monthly observations. The mortgage dataset contains weekly observations, and the Census dataset provides annual household income estimates. We converted the monthly and weekly datasets into annual averages so they could be compared with the annual Census data.
+
+Geographic identifiers also made integration possible. The state-level datasets contain state names or FIPS codes that can be standardized and used to match records. The mortgage rate and CPI datasets represent national values rather than individual states, so they can be matched using the year alone.
+
+We used the cleaned Zillow dataset as the base table because home value is the main outcome variable in our research. It contains 50 states across 10 years, giving us 500 expected state-year records. The other datasets provide additional economic information that can be matched to these records.
+
+Some differences still needed to be addressed before integration. The District of Columbia and Puerto Rico were excluded because our analysis focuses on the 50 states. Additionally, standard ACS one-year income estimates were unavailable for 2020, so those values remain missing rather than being estimated.
+
+Overall, the datasets were suitable for integration because their geographic identifiers, time periods, and variables could be standardized into a consistent state-year structure. The use of annual averages and validated joins allowed us to combine the datasets while preserving the intended scope of our research.
+
+
 ## 1. Data quality assessment
 
 Each dataset was checked for structure, missing values, duplicate keys, data types, and coverage of the 2015–2024 window.
@@ -13,6 +28,8 @@ Each dataset was checked for structure, missing values, duplicate keys, data typ
 | FRED state unemployment | 6,120 monthly rows: 51 areas × 120 months | No missing values or duplicates; highest value is Nevada, April 2020 (30.5%), a real COVID-19 spike | Keep the spike (it is real, not an error). Average months to annual values so it lines up with the annual datasets. 510 annual rows. |
 | FRED MORTGAGE30US | 521 weekly observations, 2015-01-08 to 2024-12-26 | No missing values or duplicate dates | Average weekly rates to one rate per year. The series is national, so it can only be joined on year. |
 | FRED CPIAUCNS | 120 monthly observations (10 complete years) | No missing values | Average to annual CPI and compute the factor that converts each year's dollars to 2024 dollars. The script stops if any year is incomplete. |
+
+**Alaska, March 2019:** The original Zillow dataset contains one missing monthly home value for Alaska in March 2019. The other 11 months of that year contain valid values. During cleaning, pandas calculates the annual average using the available non-missing observations, so the 2019 Alaska value represents the average of the remaining 11 months rather than all 12 months. We retained this annual value instead of removing the entire year or estimating the missing month. This allows Alaska to remain in the dataset while making the missing observation transparent. The resulting annual value is therefore based on 11 months of data rather than a complete year.
 
 ## 2. Integration steps and rationale
 
