@@ -77,6 +77,17 @@ See [`docs/integration_and_data_quality.md`](docs/integration_and_data_quality.m
 - Monthly and weekly series are averaged to annual values. Mortgage rates and CPI are national and are joined on year only.
 - Every join is validated as one-to-one (state-year) or many-to-one (year), and the integration script fails if any integrity check does not pass.
 
+**Integration schema.** The [integration script](scripts/03_integrate_data.py) starts from the cleaned Zillow table and adds each cleaned dataset with a left join:
+
+| Step | Cleaned dataset | Rows | Join key | Join type |
+|---|---|---|---|---|
+| Base | [Zillow home values](data/cleaned/zillow_home_values_cleaned.csv) | 500 (50 states × 10 years) | `state_name` + `year` | base table |
+| 1 | [State unemployment](data/cleaned/state_unemployment_annual_2015_2024.csv) | 510 (50 states + DC × 10 years) | `state_name` + `year` | left join, one-to-one (`validate="1:1"`) |
+| 2 | [Median household income](data/cleaned/census_income_cleaned.csv) | 468 (50 states + DC + Puerto Rico × 9 years) | `state_fips` + `year` | left join, one-to-one (`validate="1:1"`) |
+| 3 | [Mortgage rate](data/cleaned/mortgage30us_annual_2015_2024.csv) | 10 (one per year) | `year` | left join, many-to-one (`validate="m:1"`) |
+| 4 | [CPI factor](data/cleaned/cpi_annual_2015_2024.csv) | 10 (one per year) | `year` | left join, many-to-one (`validate="m:1"`) |
+| Result | [Integrated dataset](data/integrated/integrated_housing_economic_2015_2024.csv) | 500 rows, 11 columns | `state_name` + `year` | DC and Puerto Rico drop out because they are not in the base table |
+
 ### SHA-256 Checksum Verification
 To ensure data integrity and reproducibility, SHA-256 checksums were generated for all five raw datasets and stored in `data/raw/checksums.sha256`.
 
@@ -95,6 +106,8 @@ Because external data providers may revise their datasets, downloading newer ver
 - Amanda Dorado
 - BJ Mensah
 - Ben Liang
+
+Each member's contributions are described in our [Contribution Statement](Contribution_Statement.md).
 
 ### Summary
 Housing affordability has become a big concern across the United States as home prices, household incomes, and mortgage rates have changed over the past decade. Buying a home is one of the biggest financial decisions people make, and it can become even more difficult when home prices rise faster than household incomes. Our group chose this topic because we wanted to better understand how housing values have changed over time and how different economic factors relate to these changes. 
@@ -146,7 +159,7 @@ Machine-readable dataset metadata is available in our [metadata.json](metadata.j
 ##### Zillow Home Value Index (ZHVI)
 The Zillow Home Value Index (ZHVI) dataset was collected from [Zillow Research](https://www.zillow.com/research/data/). This dataset provides estimated typical home values across different geographic regions in the United States. We selected the state-level dataset because our research focuses on comparing housing values across states rather than individual cities or properties.
 
-The original dataset contains 51 records and 325 columns, representing all 50 U.S. states and the District of Columbia. Of these columns, five contain geographic identifiers and 320 contain monthly home values ranging from March 2000 to October 2026. The geographic identifier columns include RegionID, SizeRank, RegionName, RegionType, and StateName. We focused on the RegionName column and the monthly home values between 2015 and 2024. Since our research focuses on the 50 U.S. states, we excluded the District of Columbia and observations outside of our selected time period.
+The original dataset contains 51 records and 325 columns, representing all 50 U.S. states and the District of Columbia. Of these columns, five contain geographic identifiers and 320 contain monthly home values ranging from March 2000 to October 2026. Because the file is in wide format, these 51 rows hold 16,091 state-month home values (51 regions × 320 months, with a few early months blank). The geographic identifier columns include RegionID, SizeRank, RegionName, RegionType, and StateName. We focused on the RegionName column and the monthly home values between 2015 and 2024. Since our research focuses on the 50 U.S. states, we excluded the District of Columbia and observations outside of our selected time period.
 
 After cleaning and restructuring the dataset, we calculated annual average home values for each state. The cleaned dataset contains 500 records and three columns:
 
@@ -276,23 +289,23 @@ The median household income dataset from the U.S. Census Bureau is publicly avai
 
 The mortgage rate dataset is copyrighted by Freddie Mac and was accessed through [FRED](https://fred.stlouisfed.org/legal/). According to the FRED Terms of Use, this dataset can be used with proper attribution, subject to applicable restrictions. We acknowledge Freddie Mac as the original data provider and FRED as the platform used to obtain the data.
 
-The Zillow Home Value Index (ZHVI) is publicly available through [Zillow Research](https://www.zillow.com/research/data/). However, after reviewing the [Zillow Terms of Use](https://www.zillow.com/corporate/terms-of-use/), we identified restrictions on data redistribution, although certain derived aggregate data may be redistributed with proper attribution. Our group consulted the course instructor regarding these restrictions and received approval to retain the original, cleaned, and integrated datasets in our GitHub repository for the final project, provided that we properly attribute Zillow and document the licensing concerns. The datasets are included to support educational use, transparency, and reproducibility. Our project's software license does not extend to Zillow's data, and the instructor's approval does not replace permission from Zillow or override its Terms of Use. Permission to publicly redistribute the original Zillow dataset has not been confirmed directly with Zillow.
+The Zillow Home Value Index (ZHVI) is publicly available through [Zillow Research](https://www.zillow.com/research/data/). However, after reviewing the [Zillow Terms of Use](https://www.zillow.com/corporate/terms-of-use/), we identified restrictions on data redistribution, although certain derived aggregate data may be redistributed with proper attribution. Our group consulted the course instructor regarding these restrictions and received approval to retain the original, cleaned, and integrated datasets in our GitHub repository for the final project, provided that we properly attribute Zillow and document the licensing concerns. The datasets are included to support educational use, transparency, and reproducibility. Our project's software license does not extend to Zillow's data, and the instructor's approval does not replace permission from Zillow or override its Terms of Use. Permission to publicly redistribute the original Zillow dataset has not been confirmed directly with Zillow. As required by Zillow's Terms of Use, we attribute the Zillow data in our project as follows: Data Provided by Zillow Group.
 
 We also recognize that it is important to present our findings accurately. State-level averages do not reflect the financial situation of every individual or household, and our datasets may not capture differences in housing affordability within each state. Additionally, just because economic conditions and home values are related does not mean that one directly causes the other. These limitations should be kept in mind when reviewing and sharing our results. 
 
 Additional information about the terms of use for each dataset can be found in our [Data Licensing documentation](DATA_LICENSE.md). Our group's original software is licensed under the [MIT License](LICENSE). This license does not apply to the third-party datasets used in our project.
 
 ### Data Quality
-Before cleaning and combining our datasets, we reviewed their overall quality to identify any issues that could affect our analysis. Since our five datasets came from different sources, we expected differences in formatting, how often the data was reported, geographic coverage, and data availability. We focused on four main areas of data quality: accuracy, completeness, timeliness, and consistency. We also checked the quality of our final integrated dataset to make sure everything was combined correctly.
+Before cleaning and combining our datasets, we reviewed their overall quality to identify any issues that could affect our analysis. Since our five datasets came from different sources, we expected differences in formatting, how often the data was reported, geographic coverage, and data availability. We focused on four main areas of data quality: accuracy, completeness, timeliness, and consistency. We also checked the quality of our final integrated dataset.
 
 #### Accuracy
 To make sure our analysis was based on reliable data, we collected our datasets from reliable sources, including Zillow Research, the U.S. Census Bureau, the Bureau of Labor Statistics, and Freddie Mac. These organizations regularly collect and publish housing and economic data. However, using reliable sources does not mean that every value is completely accurate.
 
 The Zillow Home Value Index provides estimates of typical home values rather than actual sale prices. Similarly, the median household income data from the ACS is based on survey responses rather than exact income information from every household.
 
-We also looked at whether unusual values were caused by actual economic conditions or errors in the data. For example, the highest unemployment rate in our original dataset was 30.5% in Nevada in April 2020. Although this value was unusually high, it reflected the economic impact of the COVID-19 pandemic. We decided to keep this value because removing it would not accurately reflect what was happening during that time.
+We also looked at whether unusual values were caused by actual economic conditions or errors in the data. For example, the highest unemployment rate in our original dataset was 30.5% in Nevada in April 2020. Although this value was unusually high, it reflected the economic impact of the COVID-19 pandemic. We decided to keep this value because removing it would not accurately reflect that time.
 
-For the household income dataset, our cleaning script was designed to identify income values of zero or less and treat them as missing to avoid including potentially incorrect values in our analysis.
+For the household income dataset, our cleaning script treats income values of zero or less as missing to avoid including potentially incorrect values.
 
 #### Completeness 
 We checked the completeness of our datasets by looking for missing values, missing records, and gaps in state and year coverage. Most of our datasets had the information we needed for our selected time period.
@@ -301,7 +314,7 @@ The original Zillow dataset contains monthly home values for all 50 states and t
 
 The original unemployment dataset contains 6,120 monthly records with no missing values or duplicates. The mortgage rate dataset contains 521 weekly records with no missing values or duplicate dates. The CPI dataset also contains all 120 expected monthly records from 2015 to 2024.
 
-The main issue with completeness was in the median household income dataset. The U.S. Census Bureau did not release its standard ACS one-year estimates for 2020 because of difficulties collecting data during the COVID-19 pandemic. Because of this, household income data was missing for that year. Instead of removing the entire year or estimating the missing values, we decided to keep the 2020 records and leave the income values blank. This allowed us to continue analyzing home values, unemployment rates, and mortgage rates across the full ten-year period.
+The main issue with completeness was in the median household income dataset. The U.S. Census Bureau did not release its standard ACS one-year estimates for 2020 because of difficulties collecting data during the COVID-19 pandemic. Instead of removing the entire year or estimating the missing values, we kept the 2020 records and left the income values blank. This allowed us to continue analyzing home values, unemployment rates, and mortgage rates across the full ten-year period.
 
 #### Timeliness
 Our project focuses on home values and economic conditions from 2015 to 2024. Some of our original datasets contain data outside of this time period, but we limited our analysis to these ten years to keep everything consistent.
@@ -320,7 +333,7 @@ We also made sure geographic identifiers were consistent so that records from di
 Since mortgage rates and CPI were reported nationally, we matched these datasets by year instead of by state and year. Each state received the same national value for a given year. These steps helped us keep the structure consistent across all five datasets.
 
 #### Post-Integration Data Quality Assessment
-After combining our datasets, we ran additional quality checks in our [data integration script](scripts/03_integrate_data.py) to make sure everything was combined correctly.
+After combining our datasets, we ran additional quality checks in our [data integration script](scripts/03_integrate_data.py).
 
 Our [final integrated dataset](data/integrated/integrated_housing_economic_2015_2024.csv) contains 500 records and 11 columns, covering all 50 states from 2015 to 2024. There are no duplicate state-year combinations or missing values in the home value, unemployment rate, or mortgage rate columns.
 
@@ -329,6 +342,8 @@ As expected, there are 50 missing household income values, all from 2020. This a
 We also used one-to-one and many-to-one join validation to make sure records were not accidentally duplicated when combining the datasets. The final dataset uses consistent geographic identifiers, annual records, and units of measurement. Monetary values were also adjusted to 2024 dollars to make comparisons across years easier.
 
 To assess post-integration accuracy, we used join validation and checked for unexpected missing values. Although these checks cannot independently verify original data accuracy, they help identify integration errors.
+
+For timeliness, every dataset in the integrated file covers the same 2015–2024 period at an annual level. The only gap is 2020 income, because the Census Bureau did not release its standard ACS 1-year estimates for that year.
 
 These checks helped confirm that our datasets were combined correctly while maintaining coverage of all 50 states from 2015 to 2024. More details about our quality checks can be found in our [Integration and Data Quality Documentation](docs/integration_and_data_quality.md).
 
@@ -565,13 +580,13 @@ By organizing our workflow into separate scripts and documenting the required st
 - U.S. Bureau of Labor Statistics. (n.d.). *Consumer Price Index for All Urban Consumers: All Items in U.S. City Average (CPIAUCNS).* Federal Reserve Bank of St. Louis, FRED. https://fred.stlouisfed.org/series/CPIAUCNS
 
 #### Software and Tools Used
-- Python Software Foundation. (n.d.). *Python.* https://www.python.org/
-- pandas Development Team. (n.d.). *pandas.* https://pandas.pydata.org/
-- NumPy Developers. (n.d.). *NumPy.* https://numpy.org/
-- SciPy Developers. (n.d.). *SciPy.* https://scipy.org/
-- Matplotlib Development Team. (n.d.). *Matplotlib.* https://matplotlib.org/
-- Project Jupyter. (n.d.). *Jupyter Notebook.* https://jupyter.org/
-- Requests. (n.d.). *Requests: HTTP for Humans.* https://requests.readthedocs.io/
+- Python Software Foundation. (2025). *Python* (Version 3.13.5) [Computer software]. https://www.python.org/
+- pandas Development Team. (2025). *pandas* (Version 2.3.3) [Computer software]. https://pandas.pydata.org/
+- NumPy Developers. (2026). *NumPy* (Version 2.5.5) [Computer software]. https://numpy.org/
+- SciPy Developers. (2026). *SciPy* (Version 1.18.1) [Computer software]. https://scipy.org/
+- Matplotlib Development Team. (2026). *Matplotlib* (Version 3.11.2) [Computer software]. https://matplotlib.org/
+- Project Jupyter. (2026). *Jupyter Notebook* (Version 7.6.6) [Computer software]. https://jupyter.org/
+- Requests. (2026). *Requests: HTTP for Humans* (Version 2.34.2) [Computer software]. https://requests.readthedocs.io/
 - GitHub. (n.d.). *GitHub.* https://github.com/
 
 Additional information regarding software dependencies and data licensing can be found in the [requirements file](requirements.txt), [Data License](DATA_LICENSE.md), and [Software License](LICENSE).
