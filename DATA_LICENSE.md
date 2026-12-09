@@ -5,9 +5,11 @@ This project uses five publicly accessible datasets to examine housing values an
 ## Zillow Home Value Index (ZHVI)
 
 - **Source:** Zillow Research
-- **Terms:** The data is publicly available through Zillow Research. Redistribution permission has not been confirmed.
+- **Terms:** The data is publicly available through Zillow Research. However, redistribution is subject to restrictions under Zillow's Terms of Use. Permission to publicly redistribute the original dataset has not been confirmed directly with Zillow.
+- **Course instructor approval:** Our group received approval from the course instructor to retain the original, cleaned, and integrated datasets in our GitHub repository for the final project, provided that Zillow is properly attributed and the licensing concerns are documented. This approval does not override Zillow's Terms of Use.
 - **Data source:** https://www.zillow.com/research/data/
 - **Terms of use:** https://www.zillow.com/corporate/terms-of-use/
+- **Additional documentation:** [Ethical and Legal Considerations](README.md#ethical-and-legal-considerations)
 
 ## Median Household Income
 
