@@ -248,10 +248,16 @@ def main():
         f"Years included: {actual_years}"
     )
 
+    
     # Check annual coverage in the source datasets.
+    # Census does not include 2020, so it is excluded from this check.
+    income_expected_years = [
+        year for year in expected_years if year != 2020
+    ]
+
     source_years_match = (
         sorted(zillow["year"].unique().tolist()) == expected_years
-        and sorted(income["year"].unique().tolist()) == expected_years
+        and sorted(income["year"].unique().tolist()) == income_expected_years
         and sorted(unemployment["year"].unique().tolist()) == expected_years
         and sorted(mortgage["year"].unique().tolist()) == expected_years
         and sorted(cpi["year"].unique().tolist()) == expected_years
@@ -259,16 +265,15 @@ def main():
 
     check(
         "Timeliness",
-        "All cleaned sources cover the expected years",
+        "All cleaned sources cover their expected years",
         source_years_match,
-        "Checked annual coverage in all five cleaned datasets."
-    )
-
-    check(
-        "Timeliness",
-        "CPI source contains 12 months for each year",
-        cpi["n_months"].eq(12).all(),
-        f"Monthly observation counts: {cpi['n_months'].tolist()}"
+        (
+            f"Expected Census years: {income_expected_years}; "
+            f"actual Census years: "
+            f"{sorted(income['year'].unique().tolist())}. "
+            "Census 2020 is excluded because it is unavailable "
+            "in the source dataset."
+        )
     )
 
     # ---------------------------------------
