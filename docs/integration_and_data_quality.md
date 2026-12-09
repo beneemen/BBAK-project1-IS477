@@ -54,3 +54,33 @@ Each dataset was checked for structure, missing values, duplicate keys, data typ
 ## 4. Remaining limitations
 
 Relationships are associations, not causal effects. Housing supply, population change, and construction costs are not in the data. National averages in the analysis are simple means across states, not population-weighted.
+
+## 5. Post-Integration Data Quality Assessment
+
+After integrating the five datasets, we performed an additional assessment of the final integrated dataset. The purpose was to determine whether the integration process preserved the original source values and produced a complete, timely, and consistent dataset. We evaluated the results using four dimensions of data quality.
+
+### Accuracy
+
+We compared the values in the integrated dataset with their corresponding cleaned source datasets. This included home values from Zillow, median household income from the Census, unemployment rates, and national mortgage rates. We also checked the formulas used to calculate the home value-to-income ratio and inflation-adjusted values.
+
+The comparison helps identify incorrect matches or calculation errors introduced during integration. The assessment also checks that national mortgage rates and CPI conversion factors are matched to the correct year. These checks verify consistency with the source data, but they cannot independently establish the absolute accuracy of the original Zillow estimates or Census survey estimates.
+
+### Completeness
+
+The integrated dataset is expected to contain 500 records representing 50 states across 10 years. We checked the number of records and examined missing values in each column.
+
+The expected missing values are the 50 median household income observations for 2020. The home value-to-income ratio and inflation-adjusted household income are also missing for those records because they depend on household income. These gaps are expected because standard ACS one-year estimates were not released for 2020. Home values, unemployment rates, and mortgage rates should not contain missing values.
+
+### Timeliness
+
+We checked that the integrated dataset covers the full 2015–2024 study period and that the source datasets contain the expected annual observations. Monthly Zillow, unemployment, and CPI observations were converted into annual averages, while weekly mortgage rates were also converted into annual averages. Census household income was already reported annually.
+
+This common annual structure allows observations to be compared by year. However, annual averages do not capture every short-term change that occurred within individual months or weeks.
+
+### Consistency
+
+We checked that the final dataset contains one record for each state and year, with no duplicate state-year combinations. We also checked that state names, abbreviations, and FIPS codes are consistently represented.
+
+Because mortgage rates and CPI conversion factors are national measurements, their values should be identical across all states within the same year. We checked this relationship in the integrated dataset. We also verified that the final dataset contains the expected 11 columns and that inflation-adjusted monetary values use 2024 dollars.
+
+The assessment is performed by `scripts/05_assess_quality.py`. It compares integrated values with the cleaned source datasets, checks expected missing values and annual coverage, and evaluates the structure of the final dataset. The script saves a text report and a CSV containing the individual checks and their results in the `outputs/` folder.
