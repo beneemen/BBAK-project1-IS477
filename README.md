@@ -328,6 +328,8 @@ As expected, there are 50 missing household income values, all from 2020. This a
 
 We also used one-to-one and many-to-one join validation to make sure records were not accidentally duplicated when combining the datasets. The final dataset uses consistent geographic identifiers, annual records, and units of measurement. Monetary values were also adjusted to 2024 dollars to make comparisons across years easier.
 
+To assess accuracy after integration, we used join validation and checked for unexpected missing values to reduce the risk of incorrectly matched or duplicated records. Although these checks cannot independently verify the accuracy of the original reported values, they provide evidence that the integration process preserved the expected structure and coverage of our datasets.
+
 These checks helped confirm that our datasets were combined correctly while maintaining coverage of all 50 states from 2015 to 2024. More details about our quality checks can be found in our [Integration and Data Quality Documentation](docs/integration_and_data_quality.md).
 
 ### Data Cleaning
