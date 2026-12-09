@@ -2,7 +2,7 @@
 
 ## Amanda: 
 
-My initial contributions focused on data documentation and the acquisition and cleaning of U.S. Census household income data. I helped develop the data dictionary and metadata documentation and contributed to several sections of the README. Toward the end of the project, I focused on improving reproducibility, verifying the workflow in a separate environment, and reviewing the repository to ensure it met the final project requirements.
+My initial contributions focused on data documentation and the acquisition and cleaning of U.S. Census household income data. I helped develop the data dictionary and metadata documentation and contributed to several sections of the README including Data Profile, Data Quality, Data Cleaning, Findings, Future Work, Challenges, Reproducing, and References. Toward the end of the project, I focused on improving reproducibility, verifying the workflow in a separate environment, and reviewing the repository to ensure it met the final project requirements.
 
 ## Ben: 
 
