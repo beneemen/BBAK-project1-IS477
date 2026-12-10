@@ -1,0 +1,13 @@
+dimension,check,status,evidence
+Accuracy,Integrated home values match Zillow,PASS,Compared all integrated home values with cleaned Zillow values.
+Accuracy,Integrated income matches Census,PASS,Compared income values using state FIPS codes and year.
+Accuracy,Integrated unemployment matches its source,PASS,Compared state-year unemployment values.
+Accuracy,Integrated mortgage rates match their source,PASS,Compared annual mortgage rates by year.
+Accuracy,Calculated variables match their formulas,PASS,Checked the affordability ratio and both inflation-adjusted columns.
+Completeness,Missing values are limited to the expected 2020 income gap,PASS,"Missing values: {'median_household_income': 50, 'value_to_income': 50, 'income_real': 50}"
+Timeliness,Integrated dataset covers 2015 through 2024,PASS,"Years included: [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]"
+Timeliness,All cleaned sources cover their expected years,PASS,"Expected Census years: [2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024]; actual Census years: [2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024]. Census 2020 is excluded because it is unavailable in the source dataset."
+Consistency,Dataset contains 500 unique state-year records,PASS,Rows: 500; states: 50; years: 10; duplicates: 0
+Consistency,State identifiers are complete and FIPS codes have two digits,PASS,Two-digit FIPS codes: True; identifiers complete: True.
+Consistency,National mortgage rates are consistent across states,PASS,Each year has one national mortgage rate shared across states.
+Consistency,CPI conversion factors are consistent across states,PASS,Each year has one national CPI conversion factor.
