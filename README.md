@@ -18,7 +18,7 @@ My initial contributions focused on data documentation and the acquisition and c
 
 #### Ben: 
 
-Initially cleaned mortgage rate data. When datasets were ready for use, then integrated and analyzed all of them. After integration and analysis, reorganized the repository to be cleaner, follow more functional structure and added the scripts to run each step. Provided a run all script with options to run as is or to optionally re-collect data. Then, wrote parts of the readme in terms of introduction, research questions, workflow, repository layout, data sources, and details on integration and data quality. Worked with project partners to do several rounds of final refinement.
+Initially cleaned mortgage rate data. When datasets were ready for use, then integrated and analyzed all of them. After integration and analysis, reorganized the repository to be cleaner, follow more functional structure and added the scripts to run each step. Provided a run all script that runs through the entire workflow, running every single script to go through each step of the workflow. Then, wrote parts of the readme in terms of introduction, research questions, workflow, repository layout, data sources, and details on integration and data quality. Worked with project partners to do several rounds of final refinement regarding wording in readme, some technical issues, and added a data quality assessment portion to the workflow.
 
 #### BJ:
 
