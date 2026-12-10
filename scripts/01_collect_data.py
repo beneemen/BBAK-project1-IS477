@@ -13,7 +13,7 @@ FRED and the Census Bureau do not publish checksums, so we record our own and ch
   - A freshly downloaded file that does not match is reported as UPDATED/DRIFT (the provider revised its data)
     and the workflow continues with the new file.
 
-Zillow cannot be downloaded automatically (the file URL changes); see the README.
+The Zillow file is stored in data/raw and is verified against its SHA-256 checksum; this script does not need to download it.
 """
 import argparse, hashlib, io, os, urllib.request
 import pandas as pd
@@ -38,8 +38,7 @@ STATES = {  # abbreviation -> (name, 2-character FIPS code); 50 states + DC
     "WV": ("West Virginia", "54"), "WI": ("Wisconsin", "55"), "WY": ("Wyoming", "56"),
 }
 
-ZILLOW_HELP = (f"Zillow must be downloaded by hand: open https://www.zillow.com/research/data/, download the state-level "
-               f"Zillow Home Value Index (ZHVI) file, and save it as {ZILLOW_RAW.relative_to(ROOT)}")
+ZILLOW_HELP = (f"restore it from the repository with: git checkout -- {ZILLOW_RAW.relative_to(ROOT)}")
 
 
 # ---------- downloads ----------
@@ -86,7 +85,7 @@ def collect_census():
     pd.concat(frames, ignore_index=True).to_csv(CENSUS_RAW, index=False, lineterminator="\n")
 
 
-# raw file -> function that downloads it (None = must be downloaded by hand)
+# raw file -> function that downloads it (None = stored in the repository and only verified, not downloaded)
 SOURCES = {
     ZILLOW_RAW: None,
     CENSUS_RAW: collect_census,
@@ -143,7 +142,7 @@ if __name__ == "__main__":
         refresh = download is not None and wanted
 
         if refresh or not path.exists():
-            if download is None:                          # Zillow: manual download only
+            if download is None:                          # Zillow: stored in the repository, verified only
                 if ZILLOW_CLEAN.exists():
                     print(f"  MISSING        {name}: {ZILLOW_HELP}.")
                     print(f"                 The cleaning step will use the committed {ZILLOW_CLEAN.name} instead.")

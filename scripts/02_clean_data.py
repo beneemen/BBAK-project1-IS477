@@ -16,7 +16,7 @@ def clean_zillow():
         if ZILLOW_CLEAN.exists():
             print(f"  Zillow raw file not found; using the committed cleaned file {ZILLOW_CLEAN.name}")
             return
-        raise SystemExit(f"Missing {ZILLOW_RAW} - download the Zillow ZHVI state file (see README).")
+        raise SystemExit(f"Missing {ZILLOW_RAW} - restore it with: git checkout -- data/raw/zillow_home_values_raw.csv")
     df = pd.read_csv(ZILLOW_RAW)
     date_cols = [c for c in df.columns if c.startswith(tuple(str(y) for y in range(START_YEAR, END_YEAR + 1)))]
     df = df[["RegionName"] + date_cols].melt(id_vars="RegionName", var_name="Date", value_name="Home_Value")

@@ -83,4 +83,4 @@ We checked that the final dataset contains one record for each state and year, w
 
 Because mortgage rates and CPI conversion factors are national measurements, their values should be identical across all states within the same year. We checked this relationship in the integrated dataset. We also verified that the final dataset contains the expected 11 columns and that inflation-adjusted monetary values use 2024 dollars.
 
-The assessment is performed by `scripts/05_assess_quality.py`. It compares integrated values with the cleaned source datasets, checks expected missing values and annual coverage, and evaluates the structure of the final dataset. The script saves a text report and a CSV containing the individual checks and their results in the `outputs/` folder.
+The assessment is performed by `scripts/05_assess_quality.py`, which runs automatically as the last step of `run_all.py`. It compares integrated values with the cleaned source datasets, checks expected missing values and annual coverage, and evaluates the structure of the final dataset. The script saves a text report and a CSV containing the individual checks and their results in the `outputs/` folder.

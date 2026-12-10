@@ -31,28 +31,27 @@ Initially, I focused on collecting and cleaning the Zillow Home Value Index (ZHV
 ## Quick start: reproduce the results
 
 #### Steps:
-1. Manually download the Zillow home values CSV. Download from the link: https://www.zillow.com/research/data/, as mentioned in `DATA_LICENSE.md`
-3. Place it in the input data folder using the filename expected by the project. The csv file should be named `zillow_home_values_raw`.
-4. **Optional** troubleshooting: You might have to update the project using these:
+1. Clone the repository. All five raw datasets, including the Zillow file, are already stored in `data/raw/` and verified against SHA-256 checksums, so nothing needs to be downloaded.
+2. Install the required packages: `pip install -r requirements.txt`.
+3. Run the whole workflow, including the data quality assessment, with `python run_all.py` (see below).
+4. **Optional** troubleshooting: if a raw file fails its checksum check, restore it from the repository (`git checkout -- data/raw`). If you deliberately re-downloaded data and want its changes accepted, use:
 
 ```bash
-# Collects newest data
+# Re-downloads the FRED datasets (the Zillow file is not re-downloaded; it is verified against its stored checksum)
 python run_all.py --collect
 
-# If Zillow dataset fails check, then you might have to intentionally update checksums in the collect data script
-python scripts\01_collect_data.py --update-checksums
+# Intentionally accepts the current raw files as the new expected checksums
+python scripts/01_collect_data.py --update-checksums
 ```
 
-5. Run the collection and integration scripts.
-6. Run the post-integration quality assessment.
-
-#### After any kind of troubleshooting, the project should run properly through all of the scripts. This is the main command to run the process:
+#### Main command
+This is the command that runs the whole process:
 ```bash
 pip install -r requirements.txt
-python run_all.py  # verify/collect -> clean -> integrate -> analyze
+python run_all.py  # verify/collect -> clean -> integrate -> analyze -> assess quality
 ```
 
-`run_all.py` runs all four scripts in `scripts/` in order and stops with an error if any step fails. The workflow begins by verifying the integrity of the raw datasets against the SHA-256 hashes stored in `data/raw/checksums.sha256`. It then cleans, integrates, and analyzes the data. When all required raw files are available locally and match their expected checksums, no internet connection or API key is needed. When it finishes you will have:
+`run_all.py` runs all five scripts in `scripts/` in order and stops with an error if any step fails. The workflow begins by verifying the integrity of the raw datasets against the SHA-256 hashes stored in `data/raw/checksums.sha256`. It then cleans, integrates, and analyzes the data. When all required raw files are available locally and match their expected checksums, no internet connection or API key is needed. When it finishes you will have:
 
 | Output | Location |
 |---|---|
@@ -63,13 +62,9 @@ python run_all.py  # verify/collect -> clean -> integrate -> analyze
 
 For an explained, step-by-step version of the integration and analysis with interpretation of every result, open `notebooks/Integration_and_Analysis.ipynb` (run from the repo root or from `notebooks/`). It produces the same integrated dataset as the scripts.
 
-After running the four-step data pipeline, run the separate post-integration quality assessment:
+The last step of the workflow, [05_assess_quality.py](scripts/05_assess_quality.py), assesses the quality of the integrated dataset. It stops the workflow with an error if any check fails.
 
-```bash
-python scripts/05_assess_quality.py
-```
-
-This script evaluates the integrated dataset for accuracy, completeness, timeliness, and consistency. It compares integrated values with the cleaned source datasets, checks expected missing values and annual coverage, and verifies that the final dataset has the expected structure. The assessment results are saved as a text report and a CSV file in the `outputs/` directory.
+It evaluates the integrated dataset for accuracy, completeness, timeliness, and consistency. It compares integrated values with the cleaned source datasets, checks expected missing values and annual coverage, and verifies that the final dataset has the expected structure. The assessment results are saved as a text report and a CSV file in the `outputs/` directory.
 
 ## Workflow
 
@@ -79,7 +74,7 @@ This script evaluates the integrated dataset for accuracy, completeness, timelin
 | 2. Clean | [02_clean_data.py](scripts/02_clean_data.py) | Cleans each raw dataset, prints its quality checks, and saves the results to [data/cleaned/](data/cleaned/). |
 | 3. Integrate | [03_integrate_data.py](scripts/03_integrate_data.py) | Joins the cleaned datasets by state and year, runs integrity checks, and saves results to [data/integrated/](data/integrated/). |
 | 4. Analyze | [04_analyze.py](scripts/04_analyze.py) | Answers the four research questions and saves tables, figures, and a summary to [outputs/](outputs/). |
-| 5. Assess Quality | [05_assess_quality.py](scripts/05_assess_quality.py) | Independently evaluates the integrated dataset for accuracy, completeness, timeliness, and consistency. Saves a text report and CSV results to [outputs/](outputs/). |
+| 5. Assess Quality | [05_assess_quality.py](scripts/05_assess_quality.py) | Runs automatically as the last step of `run_all.py`. Independently evaluates the integrated dataset for accuracy, completeness, timeliness, and consistency. Saves a text report and CSV results to [outputs/](outputs/). |
 
 Shared file paths and constants are in `scripts/config.py`.
 
@@ -578,20 +573,13 @@ From the root directory of the repository, run:
 python run_all.py
 ```
 
-The [run_all.py](run_all.py) script automatically executes the following four steps in order:
+The [run_all.py](run_all.py) script automatically executes the following five steps in order:
 
 1. [01_collect_data.py](scripts/01_collect_data.py): Verifies raw datasets using SHA-256 checksums and downloads missing files when possible.
 2. [02_clean_data.py](scripts/02_clean_data.py): Cleans and standardizes the raw datasets.
 3. [03_integrate_data.py](scripts/03_integrate_data.py): Combines the cleaned datasets and performs data quality checks.
 4. [04_analyze.py](scripts/04_analyze.py): Conducts the analysis and generates tables and visualizations.
-
-After completing the automated workflow, execute the separate [post-integration quality assessment script](scripts/05_assess_quality.py):
-
-```bash
-python scripts/05_assess_quality.py
-```
-
-This script evaluates the integrated dataset for accuracy, completeness, timeliness, and consistency. The assessment results are saved in the [outputs directory](outputs/).
+5. [05_assess_quality.py](scripts/05_assess_quality.py): Assesses the quality of the integrated dataset for accuracy, completeness, timeliness, and consistency. The workflow stops with an error if any check fails, and the results are saved in the [outputs directory](outputs/).
 
 **Optional Commands**
 
