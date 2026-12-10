@@ -110,7 +110,8 @@ docs/                      project plan, status reports, integration and data qu
 All five raw datasets are stored in the [data/raw](data/raw/) folder. These datasets serve as the original inputs for our data cleaning, integration, and analysis workflow.
 
 ## Integration and data quality
-See [`docs/integration_and_data_quality.md`](docs/integration_and_data_quality.md) for the data quality assessment of each dataset, the cleaning and integration steps, and the rationale for each decision. In brief:
+#### Important:
+**See [`docs/integration_and_data_quality.md`](docs/integration_and_data_quality.md) for the data quality assessment of each dataset, the cleaning and integration steps, and the rationale for each decision.** In brief:
 - Zillow is the base table (50 states × 10 years). DC is removed in the Zillow cleaning step, and Puerto Rico is not in the Zillow state data, so both are excluded.
 - The standard 2020 ACS 1-year estimates were not released, so income is missing for 2020. We keep those rows and leave income blank (no imputation).
 - Monthly and weekly series are averaged to annual values. Mortgage rates and CPI are national and are joined on year only.
