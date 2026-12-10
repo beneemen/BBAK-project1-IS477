@@ -540,6 +540,7 @@ Open a terminal and clone our GitHub repository using the following commands:
 ```bash
 git clone https://github.com/beneemen/BBAK-project1-IS477.git
 cd BBAK-project1-IS477
+git checkout final-project
 ```
 
 #### Step 2) Install Software Needs
@@ -582,6 +583,14 @@ The [run_all.py](run_all.py) script automatically executes the following four st
 3. [03_integrate_data.py](scripts/03_integrate_data.py): Combines the cleaned datasets and performs data quality checks.
 4. [04_analyze.py](scripts/04_analyze.py): Conducts the analysis and generates tables and visualizations.
 
+After completing the automated workflow, execute the separate [post-integration quality assessment script](scripts/05_assess_quality.py):
+
+```bash
+python scripts/05_assess_quality.py
+```
+
+This script evaluates the integrated dataset for accuracy, completeness, timeliness, and consistency. The assessment results are saved in the [outputs directory](outputs/).
+
 **Optional Commands**
 
 | Command | Purpose |
@@ -590,6 +599,8 @@ The [run_all.py](run_all.py) script automatically executes the following four st
 | `python run_all.py --census` | Re-downloads Census data using an API key. |
 | `python run_all.py --collect --census` | Re-downloads both FRED and Census datasets. |
 | `python run_all.py --update-checksums` | Intentionally updates the stored SHA-256 checksums. |
+
+These optional commands are not required to reproduce the original project results. Users should retain the original datasets and recorded checksums when reproducing the submitted release.
 
 If newly downloaded data differs from the recorded versions, the workflow reports data drift and continues. Updated datasets may produce different analytical results. Subsequent runs may require restoring the original files or intentionally updating the expected checksums.
 
