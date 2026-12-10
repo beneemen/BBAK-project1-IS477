@@ -1,0 +1,2 @@
+# Keep raw data files byte-for-byte identical on every computer so the SHA-256 checks match.
+data/raw/* -text
