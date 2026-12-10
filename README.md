@@ -79,7 +79,7 @@ This script evaluates the integrated dataset for accuracy, completeness, timelin
 | 2. Clean | [02_clean_data.py](scripts/02_clean_data.py) | Cleans each raw dataset, prints its quality checks, and saves the results to [data/cleaned/](data/cleaned/). |
 | 3. Integrate | [03_integrate_data.py](scripts/03_integrate_data.py) | Joins the cleaned datasets by state and year, runs integrity checks, and saves results to [data/integrated/](data/integrated/). |
 | 4. Analyze | [04_analyze.py](scripts/04_analyze.py) | Answers the four research questions and saves tables, figures, and a summary to [outputs/](outputs/). |
-| 5. Assess Quality | [05_assess_quality.py](scripts/05_assess_quality.py) | Independently evaluates the integrated dataset for accuracy, completeness, timeliness, and consistency. Saves a text report and CSV results to outputs/. |
+| 5. Assess Quality | [05_assess_quality.py](scripts/05_assess_quality.py) | Independently evaluates the integrated dataset for accuracy, completeness, timeliness, and consistency. Saves a text report and CSV results to [outputs/](outputs/). |
 
 Shared file paths and constants are in `scripts/config.py`.
 
