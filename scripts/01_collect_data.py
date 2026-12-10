@@ -68,7 +68,7 @@ def collect_unemployment():
         df["state_fips"], df["state_abbr"], df["state_name"] = fips, abbr, name
         frames.append(df)
     out = pd.concat(frames, ignore_index=True)[["state_fips", "state_abbr", "state_name", "date", "year", "unemployment_rate"]]
-    out.to_csv(UNEMP_RAW, index=False)
+    out.to_csv(UNEMP_RAW, index=False, lineterminator="\n")
 
 
 def collect_census():
@@ -83,7 +83,7 @@ def collect_census():
                          params={"get": "NAME,B19013_001E", "for": "state:*", "key": key}, timeout=30)
         r.raise_for_status(); data = r.json()
         df = pd.DataFrame(data[1:], columns=data[0]); df["year"] = year; frames.append(df)
-    pd.concat(frames, ignore_index=True).to_csv(CENSUS_RAW, index=False)
+    pd.concat(frames, ignore_index=True).to_csv(CENSUS_RAW, index=False, lineterminator="\n")
 
 
 # raw file -> function that downloads it (None = must be downloaded by hand)
